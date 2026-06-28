@@ -1,0 +1,571 @@
+@font-face {
+    font-family: 'Cormorant Infant';
+    src: url('../font/Cormorant/CormorantInfant-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Cormorant Infant Regular';
+    src: url('../font/Cormorant/CormorantInfant-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Cormorant Infant Light';
+    src: url('../font/Cormorant/CormorantInfant-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Cormorant SC';
+    src: url('../font/Cormorant/CormorantSC-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Cinzel';
+    src: url('../font/Cinzel/static/Cinzel-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+body, html {
+    --custom-shift: 0vw;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a;
+    color: #fff;
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+    overflow: hidden;
+}
+
+#canvas {
+    display: none;
+}
+
+#text-container {
+    position: absolute;
+    top: 50%;
+    left: 50%; /* Center the container in the viewport */
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+    width: 80%;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    color: #ffffff;
+}
+
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    opacity: 0;
+}
+
+.message.active {
+    /* Continuous 4-second cinematic drift */
+    animation: cinematicIn 4s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+.message.exit {
+    animation: cinematicOut 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.message.custom-message.active {
+    animation: customMessageIn 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.message.custom-message.exit {
+    animation: customMessageOut 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes cinematicIn {
+    0% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translate(-50%, -50%);
+    }
+    5% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate(-50%, -50%);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes cinematicOut {
+    0% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate(-50%, -50%);
+    }
+    100% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes customMessageIn {
+    0% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translate(calc(-50% + var(--custom-shift)), -50%);
+    }
+    10% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate(calc(-50% + var(--custom-shift)), -50%);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate(calc(-50% + var(--custom-shift)), -50%);
+    }
+}
+
+@keyframes customMessageOut {
+    0% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate(calc(-50% + var(--custom-shift)), -50%);
+    }
+    100% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translate(calc(-50% + var(--custom-shift)), -50%);
+    }
+}
+
+.message strong {
+    display: block;
+    font-weight: 800; /* High contrast bold sans-serif */
+    font-size: 6vw;
+    margin-bottom: 15px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+.message .subtitle {
+    display: block;
+    font-weight: 200; /* Very light subtitle */
+    font-size: 2vw;
+    letter-spacing: 3px;
+    opacity: 0.7;
+}
+
+strong.english-quote {
+    font-family: 'Cormorant Infant Regular', serif;
+    font-size: 6vw;
+    font-weight: 400;
+    text-transform: none;
+}
+
+.message .subtitle.english-subtitle {
+    font-family: 'Cormorant Infant Regular', serif;
+    text-transform: none;
+    font-size: 1.6vw;
+}
+
+.message-icon {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 2vh;
+    width: 8vh;
+    height: 8vh; /* Force consistent bounding box */
+    object-fit: contain; /* Ensure scaling without distortion */
+    filter: invert(1);
+    opacity: 0.35; /* Subtle embellishment */
+}
+
+/* Intro frame specific styles */
+.intro-layout {
+    font-family: "FangSong", "STFangsong", "BiauKai", "Playfair Display", "Times New Roman", serif;
+    width: 80vw;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.intro-date {
+    font-size: 1.2vw;
+    letter-spacing: 4px;
+    margin-bottom: 4vh;
+    opacity: 0;
+}
+.intro-center-block {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 4vh;
+}
+.name-left, .name-right {
+    font-size: 1vw;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    opacity: 0;
+}
+.name-left {
+    left: 2vw;
+}
+.name-right {
+    right: 2vw;
+}
+.intro-title {
+    font-family: 'Cormorant Infant', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    margin: 20px 0;
+}
+.intro-line-large {
+    font-size: 9vw;
+    font-weight: 500;
+    letter-spacing: 6px;
+    line-height: 1;
+}
+.intro-line-small {
+    font-size: 3.5vw;
+    font-weight: 500;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    margin: 5px 0;
+}
+
+/* Intro Typewriter Animation */
+.intro-tw-char {
+    opacity: 0;
+    display: inline-block;
+}
+.message.active .intro-tw-char {
+    animation: introTypeChar 0.6s ease-out forwards;
+    animation-delay: var(--delay);
+}
+.message.exit .intro-tw-char {
+    opacity: 1;
+}
+
+@keyframes introTypeChar {
+    0% {
+        opacity: 0;
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+.intro-footer {
+    font-size: 1vw;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0;
+}
+
+/* Intro Embellishment Animations */
+.message.active .intro-date {
+    animation: slideInLeft 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 1.0s;
+}
+
+.message.active .name-left,
+.message.active .name-right {
+    animation: slideInLeftName 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 1.0s;
+}
+
+.message.active .intro-footer {
+    animation: slideInLeft 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 1.0s;
+}
+
+@keyframes slideInLeft {
+    0% { opacity: 0; transform: translateX(-30px); filter: blur(4px); }
+    100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+@keyframes slideInLeftName {
+    0% { opacity: 0; transform: translate(-30px, -50%); filter: blur(4px); }
+    100% { opacity: 0.8; transform: translate(0, -50%); filter: blur(0); }
+}
+
+/* Pre-Intro Layout (BD Monogram) */
+.pre-intro-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    font-family: 'Cormorant Infant', serif;
+}
+.pre-intro-layout .center-monogram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+.pre-intro-layout .center-monogram img {
+    width: 18vw; /* Large size matching user's image */
+    height: auto;
+    filter: invert(1); /* Invert to make it white logo on black background */
+    mix-blend-mode: screen;
+    opacity: 0.9;
+}
+.pre-intro-layout .side-text {
+    font-size: 1.5vw;
+    font-weight: 400;
+    opacity: 0.8;
+    white-space: nowrap;
+}
+.pre-intro-layout .left-side {
+    text-align: left;
+}
+.pre-intro-layout .right-side {
+    text-align: right;
+}
+
+/* Distance Graphic specific styles */
+.distance-layout {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Cormorant Infant Light', serif;
+}
+.distance-layout strong {
+    font-size: 6vw;
+    font-weight: 300;
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+    text-align: center;
+    line-height: 1.2;
+}
+.distance-layout .subtitle {
+    font-size: 1.5vw;
+    font-weight: 300;
+    opacity: 0.8;
+    margin-bottom: 6vh;
+    letter-spacing: 1px;
+    font-family: 'Cormorant Infant', serif;
+}
+.distance-graphic {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 80vw;
+    height: 10vw;
+    margin-left: -1vw;
+}
+.distance-graphic::before {
+    content: '';
+    position: absolute;
+    left: 3.5vw;
+    right: 0.6vw;
+    top: 50%;
+    height: 1px;
+    background-color: rgba(255,255,255,0.2);
+    z-index: 1;
+    transform: translateY(-50%);
+}
+.planet {
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+}
+.planet.earth {
+    width: 7vw;
+    height: 7vw;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 20%, rgba(255,255,255,0.2) 45%, rgba(255,255,255,0) 70%);
+    left: 0vw;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10; /* Ensure it stays above the moon */
+}
+.planet.moon {
+    background-color: rgba(255,255,255,0.3);
+    right: 0;
+}
+.dots-container {
+    position: absolute;
+    left: 3.5vw; /* Starts exactly from new center of earth */
+    right: 0.6vw; /* Ends at center of moon */
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+}
+.earth-dot {
+    width: 0.5vw;
+    height: 0.5vw;
+    background-color: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    opacity: 1;
+}
+
+/* Distance Graphic Sweep Animation */
+.planet.moon {
+    opacity: 1;
+}
+
+.message.active .planet.earth {
+    animation: sweepEarth var(--sweep-duration, 3s) both;
+    animation-delay: 0.2s; /* Sync with typewriter start */
+}
+
+@keyframes sweepEarth {
+    0% {
+        transform: translateY(-50%) translateX(0) scale(0);
+        opacity: 0;
+        animation-timing-function: ease-out;
+    }
+    3% {
+        transform: translateY(-50%) translateX(0) scale(1);
+        opacity: 1;
+        animation-timing-function: ease-in-out;
+    }
+    97% {
+        transform: translateY(-50%) translateX(75.9vw) scale(1);
+        opacity: 1;
+        animation-timing-function: ease-in;
+    }
+    100% {
+        transform: translateY(-50%) translateX(75.9vw) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Typewriter & Subtitle Animations */
+.tw-char {
+    opacity: 0;
+}
+.message.active .tw-char {
+    animation: typeChar 0.05s forwards;
+    animation-delay: var(--delay);
+}
+.message.active .distance-layout .tw-char {
+    animation: smoothBloomChar 1.0s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    animation-delay: var(--delay);
+}
+.message.exit .tw-char {
+    opacity: 1;
+}
+
+.fade-in-sub {
+    opacity: 0.8;
+}
+.message.active .fade-in-sub {
+    animation: fadeInSub 3s ease-out both;
+    animation-delay: 2.2s; /* Waits for typewriter to finish */
+}
+.message.exit .fade-in-sub {
+    opacity: 0.8;
+}
+
+.message.exit .planet.earth,
+.message.exit .planet.moon,
+.message.exit .earth-dot {
+    opacity: 1;
+}
+.message.exit .distance-graphic::before {
+    transform: translateY(-50%) scaleX(1);
+}
+
+@keyframes popInPlanet {
+    0% { opacity: 0; transform: translateY(-50%) scale(0.5); }
+    100% { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+@keyframes popInDot {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes drawLine {
+    0% { transform: translateY(-50%) scaleX(0); }
+    100% { transform: translateY(-50%) scaleX(1); }
+}
+
+@keyframes typeChar {
+    0% { opacity: 0; filter: blur(2px); }
+    100% { opacity: 1; filter: blur(0); }
+}
+
+@keyframes smoothBloomChar {
+    0% { opacity: 0; filter: blur(10px); }
+    100% { opacity: 1; filter: blur(0); }
+}
+
+@keyframes fadeInSub {
+    0% { opacity: 0; }
+    100% { opacity: 0.8; }
+}
+
+@media (max-width: 768px) {
+    body, html {
+        --custom-shift: 0vw;
+    }
+    #text-container {
+        left: 50%;
+        width: 90%;
+    }
+    .message strong {
+        font-size: 8vw;
+    }
+    .message .subtitle {
+        font-size: 4vw;
+    }
+}
+
+#logo {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px; /* Reduced from 64px */
+    z-index: 10;
+    filter: invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.3; /* Increased transparency */
+    transition: opacity 0.5s ease-in-out;
+}
+
+body.hide-bg #logo {
+    opacity: 0;
+}
+
+#logo:hover {
+    opacity: 1;
+}
+
+#logo.hide-logo {
+    opacity: 0;
+    pointer-events: none;
+}
