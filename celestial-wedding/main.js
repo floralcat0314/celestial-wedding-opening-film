@@ -220,7 +220,7 @@ function goToMessage(index) {
     
     let displayTime = 2500; // Default fast rhythm for text pages
     if (index === 0) displayTime = 4000; // Pre-intro BD page
-    else if (index === 1) displayTime = 4500; // Intro page needs time for cascading embellishments
+    else if (index === 1) displayTime = 5500; // Intro page needs time for cascading embellishments
     else if (index >= 2 && index <= 6) displayTime = 4000; // Distance graphic pages need 3.5s for sweep animation
     
     if (!isPaused) {
