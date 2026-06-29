@@ -240,14 +240,25 @@ goToMessage(0);
 window.addEventListener('keydown', (e) => {
     if (e.code === 'Space') {
         isPaused = !isPaused;
-        if (!isPaused) showNextMessage(); // Resume immediately
+        if (!isPaused) {
+            // Resume play: calculate display time for the current slide and schedule the next transition
+            if (autoPlayTimer) clearTimeout(autoPlayTimer);
+            let currentIndex = (currentMessageIndex - 1 + messagesData.length) % messagesData.length;
+            let displayTime = 2500;
+            if (currentIndex === 0) displayTime = 4000;
+            else if (currentIndex === 1) displayTime = 5500;
+            else if (currentIndex >= 2 && currentIndex <= 6) displayTime = 4000;
+            
+            autoPlayTimer = setTimeout(showNextMessage, displayTime);
+        } else {
+            // Pause play: clear the active timer
+            if (autoPlayTimer) clearTimeout(autoPlayTimer);
+        }
         e.preventDefault();
     } else if (e.code === 'ArrowRight') {
-        isPaused = true; // Auto-pause when navigating manually
         if (autoPlayTimer) clearTimeout(autoPlayTimer);
         goToMessage(currentMessageIndex);
     } else if (e.code === 'ArrowLeft') {
-        isPaused = true;
         if (autoPlayTimer) clearTimeout(autoPlayTimer);
         let targetIndex = (currentMessageIndex - 2 + messagesData.length) % messagesData.length;
         goToMessage(targetIndex);
