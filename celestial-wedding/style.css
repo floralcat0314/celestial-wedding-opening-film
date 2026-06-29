@@ -290,18 +290,18 @@ strong.english-quote {
 /* Intro Embellishment Animations */
 .message.active .intro-date {
     animation: slideInLeft 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    animation-delay: 1.0s;
+    animation-delay: 2.2s;
 }
 
 .message.active .name-left,
 .message.active .name-right {
     animation: slideInLeftName 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    animation-delay: 1.0s;
+    animation-delay: 2.2s;
 }
 
 .message.active .intro-footer {
     animation: slideInLeft 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    animation-delay: 1.0s;
+    animation-delay: 2.2s;
 }
 
 @keyframes slideInLeft {

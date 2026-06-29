@@ -31,18 +31,18 @@ for (let char of "18 years, 939 weeks, 6,574 days") {
 
 // Generate typewriter spans for intro title "BONDED IN DEVOTION"
 let introTwHTML = "";
-let introDelay = 0.4;
+let introDelay = 0.5;
 const introLines = ["BONDED", "IN", "DEVOTION"];
 introLines.forEach((line, lineIdx) => {
     let lineClass = lineIdx === 1 ? 'intro-line-small' : 'intro-line-large';
     introTwHTML += `<div class="${lineClass}">`;
     for (let char of line) {
         introTwHTML += `<span class="intro-tw-char" style="--delay: ${introDelay}s">${char}</span>`;
-        introDelay += 0.08;
+        introDelay += 0.09;
     }
     introTwHTML += `</div>`;
     if (lineIdx < introLines.length - 1) {
-        introDelay += 0.15; // Small pause between lines
+        introDelay += 0.25; // Small pause between lines
     }
 });
 
