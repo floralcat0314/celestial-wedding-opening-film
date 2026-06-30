@@ -154,8 +154,8 @@ body, html {
 
 .message strong {
     display: block;
-    font-weight: 800; /* High contrast bold sans-serif */
-    font-size: 6vw;
+    font-weight: 400; /* Cancel bold, set to clean regular weight */
+    font-size: 5.1vw; /* 85% of 6vw */
     margin-bottom: 15px;
     letter-spacing: 6px;
     text-transform: uppercase;
@@ -537,7 +537,8 @@ strong.english-quote {
         width: 90%;
     }
     .message strong {
-        font-size: 8vw;
+        font-size: 6.8vw; /* 85% of 8vw */
+        font-weight: 400;
     }
     .message .subtitle {
         font-size: 4vw;
