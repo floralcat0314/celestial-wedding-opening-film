@@ -135,7 +135,7 @@
             {
                 name: "分鏡 03 - 軌跡一 (MORE THAN...)",
                 time: "4.0秒",
-                html: getDistanceHTML("MORE THAN HALF A LIFETIME", 32, 7.0, false)
+                html: getDistanceHTML("MORE THAN HALF A LIFETIME", 32, 7.0, false, false)
             },
             {
                 name: "分鏡 04 - 軌跡二 (18 years)",
@@ -204,12 +204,12 @@
             }
         ];
 
-        function getDistanceHTML(title, dotsCount, earthSize, isAdjusted = true) {
+        function getDistanceHTML(title, dotsCount, earthSize, isAdjusted = true, is42 = true) {
             let dotSize = 0.5;
             if (dotsCount > 100) dotSize = 0.15;
             else if (dotsCount > 50) dotSize = 0.3;
             let leftPos = 3.5 - earthSize / 2;
-            let adjClass = isAdjusted ? 'alignment-adjusted' : '';
+            let adjClass = (isAdjusted ? 'alignment-adjusted' : '') + (is42 ? ' alignment-42' : '');
             return `
                 <div class="distance-layout ${adjClass}" style="opacity:1;">
                     <strong class="english-quote" style="opacity:1;">${title}</strong><br><span class="subtitle">&nbsp;</span>
@@ -230,6 +230,7 @@
             const card = document.createElement('div');
             card.className = 'storyboard-card';
             let extraClass = (idx >= 3 && idx <= 15) ? 'alignment-adjusted' : '';
+            if (idx >= 3 && idx <= 8) extraClass += ' alignment-42';
             card.innerHTML = `
                 <div class="card-header">
                     <span>${slide.name}</span>

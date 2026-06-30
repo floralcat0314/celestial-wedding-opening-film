@@ -386,6 +386,27 @@ strong.english-quote {
     margin-left: 0 !important;
 }
 
+/* Specific 42% vertical alignment overrides for English slides 04 to 09 */
+.message.alignment-42 strong {
+    top: 42%;
+}
+
+.message.alignment-42 .subtitle {
+    top: calc(42% + 4.5vw);
+}
+
+.message.alignment-42 .message-icon {
+    bottom: calc(58% + 4.5vw);
+}
+
+.distance-layout.alignment-42 strong {
+    top: 42%;
+}
+
+.distance-layout.alignment-42 .distance-graphic {
+    top: calc(42% + 6vw);
+}
+
 /* Pre-Intro Layout (BD Monogram) */
 .pre-intro-layout {
     display: flex;
