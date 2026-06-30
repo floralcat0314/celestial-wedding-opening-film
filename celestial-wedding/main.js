@@ -68,7 +68,7 @@ function wrapTypewriter(htmlStr, startDelay = 0.2) {
     return result;
 }
 
-function getDistancePage(title, dotsCount = 32) {
+function getDistancePage(title, dotsCount = 32, earthSize = 7.0) {
     let dotSize = 0.5;
     if (dotsCount > 100) dotSize = 0.15;
     else if (dotsCount > 50) dotSize = 0.3;
@@ -85,6 +85,9 @@ function getDistancePage(title, dotsCount = 32) {
         titleHTML += `<span class="tw-char" style="--delay: ${delay.toFixed(3)}s">${char === ' ' ? '&nbsp;' : char}</span>`;
     }
     
+    // Center alignment offset: original center is 3.5vw
+    let leftPos = 3.5 - earthSize / 2;
+    
     return {
         type: 'custom',
         hideBackground: true,
@@ -92,7 +95,7 @@ function getDistancePage(title, dotsCount = 32) {
             <div class="distance-layout">
                 <strong class="english-quote">${titleHTML}</strong><br><span class="subtitle">&nbsp;</span>
                 <div class="distance-graphic">
-                    <div class="planet earth" style="animation-duration: ${targetDuration}s;"></div>
+                    <div class="planet earth" style="animation-duration: ${targetDuration}s; width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw;"></div>
                     <div class="dots-container">
                         ${Array(dotsCount).fill(0).map((_, i) => `<div class="earth-dot" style="--i: ${i}; width: ${dotSize}vw; height: ${dotSize}vw; flex-shrink: 0;"></div>`).join('')}
                     </div>
@@ -147,10 +150,10 @@ const messagesData = [
             </div>
         `
     },
-    getDistancePage("18 years", 18),
-    getDistancePage("72 seasons", 72),
-    getDistancePage("939 weeks", 52),
-    getDistancePage("6,574 days", 365),
+    getDistancePage("18 years", 18, 5.60),   // 80% of 7.0vw
+    getDistancePage("72 seasons", 72, 4.48), // 80% of 5.6vw
+    getDistancePage("939 weeks", 52, 3.58),  // 80% of 4.48vw
+    getDistancePage("6,574 days", 365, 2.87),// 80% of 3.58vw
     { text: "<strong class=\"english-quote\">Here and Henceforth</strong><br><span class=\"subtitle english-subtitle\">Hellen and Henry</span>", img: null },
     { text: "<strong class=\"english-quote\">Bonded in Devotion</strong><br><span class=\"subtitle english-subtitle\">Bites and Ding</span>", img: null },
     { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎來到我們的宇宙</span>", img: null },
