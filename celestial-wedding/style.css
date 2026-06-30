@@ -449,7 +449,7 @@ strong.english-quote {
     3% {
         transform: translateY(-50%) translateX(0) scale(1);
         opacity: 1;
-        animation-timing-function: ease-in-out;
+        animation-timing-function: linear;
     }
     97% {
         transform: translateY(-50%) translateX(75.9vw) scale(1);
