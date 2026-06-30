@@ -38,11 +38,11 @@ introLines.forEach((line, lineIdx) => {
     introTwHTML += `<div class="${lineClass}">`;
     for (let char of line) {
         introTwHTML += `<span class="intro-tw-char" style="--delay: ${introDelay}s">${char}</span>`;
-        introDelay += 0.09;
+        introDelay += 0.15;
     }
     introTwHTML += `</div>`;
     if (lineIdx < introLines.length - 1) {
-        introDelay += 0.25; // Small pause between lines
+        introDelay += 0.35; // Small pause between lines
     }
 });
 
