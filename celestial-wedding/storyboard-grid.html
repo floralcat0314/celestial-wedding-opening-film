@@ -135,7 +135,7 @@
             {
                 name: "分鏡 03 - 軌跡一 (MORE THAN...)",
                 time: "4.0秒",
-                html: getDistanceHTML("MORE THAN HALF A LIFETIME", 32, 7.0)
+                html: getDistanceHTML("MORE THAN HALF A LIFETIME", 32, 7.0, false)
             },
             {
                 name: "分鏡 04 - 軌跡二 (18 years)",
@@ -204,13 +204,14 @@
             }
         ];
 
-        function getDistanceHTML(title, dotsCount, earthSize) {
+        function getDistanceHTML(title, dotsCount, earthSize, isAdjusted = true) {
             let dotSize = 0.5;
             if (dotsCount > 100) dotSize = 0.15;
             else if (dotsCount > 50) dotSize = 0.3;
             let leftPos = 3.5 - earthSize / 2;
+            let adjClass = isAdjusted ? 'alignment-adjusted' : '';
             return `
-                <div class="distance-layout" style="opacity:1;">
+                <div class="distance-layout ${adjClass}" style="opacity:1;">
                     <strong class="english-quote" style="opacity:1;">${title}</strong><br><span class="subtitle">&nbsp;</span>
                     <div class="distance-graphic" style="opacity:1;">
                         <div class="planet earth" style="width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw; opacity:1;"></div>
@@ -225,9 +226,10 @@
         const grid = document.getElementById('grid');
         
         // Render the grid
-        slidesData.forEach((slide) => {
+        slidesData.forEach((slide, idx) => {
             const card = document.createElement('div');
             card.className = 'storyboard-card';
+            let extraClass = (idx >= 3 && idx <= 15) ? 'alignment-adjusted' : '';
             card.innerHTML = `
                 <div class="card-header">
                     <span>${slide.name}</span>
@@ -235,7 +237,7 @@
                 </div>
                 <div class="preview-viewport">
                     <div class="actual-slide" id="slide-viewport">
-                        <div class="message active custom-message" style="width:100%; height:100%; top:50%; left:50%; transform:translate(-50%, -50%) !important;">
+                        <div class="message active custom-message ${extraClass}" style="width:100%; height:100%; top:50%; left:50%; transform:translate(-50%, -50%) !important;">
                             ${slide.html}
                         </div>
                     </div>

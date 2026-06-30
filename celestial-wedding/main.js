@@ -92,7 +92,7 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0) {
         type: 'custom',
         hideBackground: true,
         html: `
-            <div class="distance-layout">
+            <div class="distance-layout alignment-adjusted">
                 <strong class="english-quote">${titleHTML}</strong><br><span class="subtitle">&nbsp;</span>
                 <div class="distance-graphic">
                     <div class="planet earth" style="animation-duration: ${targetDuration}s; width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw;"></div>
@@ -167,10 +167,11 @@ const messagesData = [
 
 
 
-const messageElements = messagesData.map(data => {
+const messageElements = messagesData.map((data, idx) => {
     const div = document.createElement('div');
     div.className = 'message';
     if (data.type === 'custom') div.classList.add('custom-message');
+    if (idx >= 7 && idx <= 15) div.classList.add('alignment-adjusted');
     
     if (data.type === 'intro' || data.type === 'custom') {
         div.innerHTML = data.html;
