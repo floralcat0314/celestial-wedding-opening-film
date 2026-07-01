@@ -163,7 +163,7 @@ const messagesData = [
     { text: "<strong>歡迎拍照錄影</strong><br><span class=\"subtitle\">注意動線與安全，勿擋住攝影及錄影團隊</span>", img: "../攝影錄影1.jpg" },
     { text: "<strong>請盡情品嚐美味佳餚</strong><br><span class=\"subtitle\">享受我們用心為您安排的饗宴</span>", img: "../佳餚1.jpg" },
     { text: "<strong>喝酒不開車 開車不喝酒</strong><br><span class=\"subtitle\">開心出門，平安回家</span>", img: "../喝酒1.jpg" },
-    { text: "<strong>旅程即將展開</strong><br><span class=\"subtitle\">準備好與我們一起啟航了嗎？</span>", img: null }
+    { text: "<strong>接下來</strong><br><span class=\"subtitle\">讓我們屏息以待</span>", img: null }
 ];
 
 
