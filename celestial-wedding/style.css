@@ -208,6 +208,13 @@ strong.english-quote {
     height: 9.75vh;
 }
 
+/* Mute and camera icons: scaled down to 90% of warning icon size (7.8vh * 0.9 = 7.0vh) */
+.message-icon.icon-靜音2,
+.message-icon.icon-攝影錄影1 {
+    width: 7.0vh;
+    height: 7.0vh;
+}
+
 /* Intro frame specific styles */
 .intro-layout {
     font-family: "FangSong", "STFangsong", "BiauKai", "Playfair Display", "Times New Roman", serif;
