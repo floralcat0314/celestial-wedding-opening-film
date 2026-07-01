@@ -156,7 +156,7 @@ const messagesData = [
     getDistancePage("6,574 days", 365, 2.87),// 80% of 3.58vw
     { text: "<strong class=\"english-quote\">Here and Henceforth</strong><br><span class=\"subtitle english-subtitle\">Hellen and Henry</span>", img: null },
     { text: "<strong class=\"english-quote\">Bonded in Devotion</strong><br><span class=\"subtitle english-subtitle\">Bites and Ding</span>", img: null },
-    { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎來到我們的宇宙</span>", img: null },
+    { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎來到我們的宇宙</span>", img: "../婚禮1.jpg" },
     { text: "<strong>請將手機調至靜音</strong><br><span class=\"subtitle\">如深空般寧靜</span>", img: "../靜音2.jpg" },
     { text: "<strong>請勿大聲喧嘩干擾儀式</strong><br><span class=\"subtitle\">感受這美好的時刻</span>", img: "../喧嘩2.jpg" },
     { text: "<strong>歡迎拍照錄影</strong><br><span class=\"subtitle\">留下繁星般的回憶，但請勿擋住攝影師</span>", img: "../攝影錄影1.jpg" },
