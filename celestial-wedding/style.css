@@ -399,12 +399,12 @@ strong.english-quote {
     bottom: calc(58% + 4.5vw);
 }
 
-.distance-layout.alignment-42 strong {
-    top: 42%;
+.distance-layout.alignment-40 strong {
+    top: 40%;
 }
 
-.distance-layout.alignment-42 .distance-graphic {
-    top: calc(42% + 6vw);
+.distance-layout.alignment-40 .distance-graphic {
+    top: calc(40% + 6vw);
 }
 
 /* Pre-Intro Layout (BD Monogram) */
