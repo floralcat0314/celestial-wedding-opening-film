@@ -188,8 +188,8 @@ strong.english-quote {
     left: 50%;
     transform: translateX(-50%);
     margin-bottom: 2vh;
-    width: 10.5vh; /* Enlarged from 8vh to balance optical size of square icons */
-    height: 10.5vh; /* Enlarged from 8vh to balance optical size of square icons */
+    width: 7.8vh; /* Scaled down to 75% of 10.5vh for a cleaner balance */
+    height: 7.8vh; /* Scaled down to 75% of 10.5vh for a cleaner balance */
     object-fit: contain; /* Ensure scaling without distortion */
     filter: invert(1);
     opacity: 0.35; /* Subtle embellishment */
