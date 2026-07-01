@@ -173,7 +173,7 @@ const messageElements = messagesData.map((data, idx) => {
     div.className = 'message';
     if (data.type === 'custom') div.classList.add('custom-message');
     if (idx >= 3 && idx <= 16) div.classList.add('alignment-adjusted');
-    if (idx >= 3 && idx <= 8) div.classList.add('alignment-42');
+    if (idx >= 3 && idx <= 16) div.classList.add('alignment-42');
     
     if (data.type === 'intro' || data.type === 'custom') {
         div.innerHTML = data.html;

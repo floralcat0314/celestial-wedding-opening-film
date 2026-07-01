@@ -234,8 +234,8 @@
         slidesData.forEach((slide, idx) => {
             const card = document.createElement('div');
             card.className = 'storyboard-card';
-            let extraClass = (idx >= 3 && idx <= 15) ? 'alignment-adjusted' : '';
-            if (idx >= 3 && idx <= 8) extraClass += ' alignment-42';
+            let extraClass = (idx >= 3 && idx <= 16) ? 'alignment-adjusted' : '';
+            if (idx >= 3 && idx <= 16) extraClass += ' alignment-42';
             card.innerHTML = `
                 <div class="card-header">
                     <span>${slide.name}</span>
