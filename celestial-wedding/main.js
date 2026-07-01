@@ -157,7 +157,7 @@ const messagesData = [
     { text: "<strong class=\"english-quote\">Here and Henceforth</strong><br><span class=\"subtitle english-subtitle\">Hellen and Henry</span>", img: null },
     { text: "<strong class=\"english-quote\">Bonded in Devotion</strong><br><span class=\"subtitle english-subtitle\">Bites and Ding</span>", img: null },
     { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎來到我們的宇宙</span>", img: "../婚禮2.jpg" },
-    { text: "<strong>請各位賓客優雅入座</strong><br><span class=\"subtitle\">儀式進行期間，請盡量避免走動</span>", img: "../婚禮2.jpg" },
+    { text: "<strong>請各位賓客優雅入座</strong><br><span class=\"subtitle\">儀式進行期間，請盡量避免走動</span>", img: "../入座1.png" },
     { text: "<strong>請將手機調至靜音</strong><br><span class=\"subtitle\">避免鈴聲干擾儀式進行</span>", img: "../靜音2.jpg" },
     { text: "<strong>請勿大聲喧嘩干擾儀式</strong><br><span class=\"subtitle\">將您的目光與專注，留給即將展開的篇章</span>", img: "../喧嘩2.jpg" },
     { text: "<strong>歡迎拍照錄影</strong><br><span class=\"subtitle\">注意動線與安全，勿擋住攝影及錄影團隊</span>", img: "../攝影錄影1.jpg" },
