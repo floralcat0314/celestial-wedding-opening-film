@@ -202,6 +202,12 @@ strong.english-quote {
     height: 8vh;
 }
 
+/* Seating icon: scaled up to 125% of warning icon size (7.8vh * 1.25 = 9.75vh) */
+.message-icon.icon-入座1 {
+    width: 9.75vh;
+    height: 9.75vh;
+}
+
 /* Intro frame specific styles */
 .intro-layout {
     font-family: "FangSong", "STFangsong", "BiauKai", "Playfair Display", "Times New Roman", serif;
@@ -404,6 +410,23 @@ strong.english-quote {
 
 .message.alignment-42 .message-icon {
     bottom: calc(58% + 4.5vw);
+}
+
+/* Spacing offsets (bottom padding compensation) to match Slide 10's spacing (婚禮2.jpg has 6% bottom padding) */
+.message.alignment-42 .message-icon.icon-入座1 {
+    bottom: calc(58% + 4.5vw - 2.1vh);
+}
+.message.alignment-42 .message-icon.icon-喧嘩2 {
+    bottom: calc(58% + 4.5vw + 0.27vh);
+}
+.message.alignment-42 .message-icon.icon-攝影錄影1 {
+    bottom: calc(58% + 4.5vw + 0.48vh);
+}
+.message.alignment-42 .message-icon.icon-佳餚1 {
+    bottom: calc(58% + 4.5vw - 0.13vh);
+}
+.message.alignment-42 .message-icon.icon-喝酒1 {
+    bottom: calc(58% + 4.5vw + 0.45vh);
 }
 
 .distance-layout.alignment-42 strong {
