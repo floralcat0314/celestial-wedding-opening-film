@@ -92,7 +92,7 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0) {
         type: 'custom',
         hideBackground: true,
         html: `
-            <div class="distance-layout alignment-adjusted alignment-40">
+            <div class="distance-layout alignment-adjusted alignment-42">
                 <strong class="english-quote">${titleHTML}</strong><br><span class="subtitle">&nbsp;</span>
                 <div class="distance-graphic">
                     <div class="planet earth" style="animation-duration: ${targetDuration}s; width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw;"></div>
