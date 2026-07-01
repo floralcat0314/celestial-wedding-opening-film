@@ -157,11 +157,12 @@ const messagesData = [
     { text: "<strong class=\"english-quote\">Here and Henceforth</strong><br><span class=\"subtitle english-subtitle\">Hellen and Henry</span>", img: null },
     { text: "<strong class=\"english-quote\">Bonded in Devotion</strong><br><span class=\"subtitle english-subtitle\">Bites and Ding</span>", img: null },
     { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎來到我們的宇宙</span>", img: "../婚禮1.jpg" },
-    { text: "<strong>請將手機調至靜音</strong><br><span class=\"subtitle\">如深空般寧靜</span>", img: "../靜音2.jpg" },
-    { text: "<strong>請勿大聲喧嘩干擾儀式</strong><br><span class=\"subtitle\">感受這美好的時刻</span>", img: "../喧嘩2.jpg" },
-    { text: "<strong>歡迎拍照錄影</strong><br><span class=\"subtitle\">留下繁星般的回憶，但請勿擋住攝影師</span>", img: "../攝影錄影1.jpg" },
-    { text: "<strong>請盡情品嚐美味佳餚</strong><br><span class=\"subtitle\">享受為您準備的星系饗宴</span>", img: "../佳餚1.jpg" },
-    { text: "<strong>喝酒不開車 開車不喝酒</strong><br><span class=\"subtitle\">平安返回您的母星</span>", img: "../喝酒1.jpg" },
+    { text: "<strong>請各位賓客優雅入座</strong><br><span class=\"subtitle\">儀式進行期間，請盡量避免走動</span>", img: "../婚禮2.jpg" },
+    { text: "<strong>請將手機調至靜音</strong><br><span class=\"subtitle\">避免鈴聲干擾儀式進行</span>", img: "../靜音2.jpg" },
+    { text: "<strong>請勿大聲喧嘩干擾儀式</strong><br><span class=\"subtitle\">將您的目光與專注，留給即將展開的篇章</span>", img: "../喧嘩2.jpg" },
+    { text: "<strong>歡迎拍照錄影</strong><br><span class=\"subtitle\">注意動線與安全，勿擋住攝影及錄影團隊</span>", img: "../攝影錄影1.jpg" },
+    { text: "<strong>請盡情品嚐美味佳餚</strong><br><span class=\"subtitle\">享受我們用心為您安排的饗宴</span>", img: "../佳餚1.jpg" },
+    { text: "<strong>喝酒不開車 開車不喝酒</strong><br><span class=\"subtitle\">開心出門，平安回家</span>", img: "../喝酒1.jpg" },
     { text: "<strong>旅程即將展開</strong><br><span class=\"subtitle\">準備好與我們一起啟航了嗎？</span>", img: null }
 ];
 
@@ -171,7 +172,7 @@ const messageElements = messagesData.map((data, idx) => {
     const div = document.createElement('div');
     div.className = 'message';
     if (data.type === 'custom') div.classList.add('custom-message');
-    if (idx >= 3 && idx <= 15) div.classList.add('alignment-adjusted');
+    if (idx >= 3 && idx <= 16) div.classList.add('alignment-adjusted');
     if (idx >= 3 && idx <= 8) div.classList.add('alignment-42');
     
     if (data.type === 'intro' || data.type === 'custom') {
