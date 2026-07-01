@@ -68,7 +68,7 @@ function wrapTypewriter(htmlStr, startDelay = 0.2) {
     return result;
 }
 
-function getDistancePage(title, dotsCount = 32, earthSize = 7.0) {
+function getDistancePage(title, dotsCount = 32, earthSize = 7.0, staggerSpan = 0.6) {
     let dotSize = 0.5;
     if (dotsCount > 100) dotSize = 0.15;
     else if (dotsCount > 50) dotSize = 0.3;
@@ -81,7 +81,7 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0) {
     const len = title.length;
     for (let i = 0; i < len; i++) {
         let char = title[i];
-        let delay = startDelay + (i / Math.max(1, len - 1)) * 1.6;
+        let delay = startDelay + (i / Math.max(1, len - 1)) * staggerSpan;
         titleHTML += `<span class="tw-char" style="--delay: ${delay.toFixed(3)}s">${char === ' ' ? '&nbsp;' : char}</span>`;
     }
     
@@ -244,6 +244,30 @@ function showNextMessage() {
 goToMessage(0);
 
 // Keyboard controls for easier review
+function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+            console.log(`Error enabling full-screen mode: ${err.message}`);
+        });
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+window.addEventListener('dblclick', toggleFullscreen);
+
+// Automatically hide mouse cursor when inactive during playback
+let mouseTimer;
+window.addEventListener('mousemove', () => {
+    document.body.classList.remove('hide-cursor');
+    clearTimeout(mouseTimer);
+    mouseTimer = setTimeout(() => {
+        if (!isPaused) {
+            document.body.classList.add('hide-cursor');
+        }
+    }, 2000);
+});
+
 window.addEventListener('keydown', (e) => {
     if (e.code === 'Space') {
         isPaused = !isPaused;
@@ -269,6 +293,9 @@ window.addEventListener('keydown', (e) => {
         if (autoPlayTimer) clearTimeout(autoPlayTimer);
         let targetIndex = (currentMessageIndex - 2 + messagesData.length) % messagesData.length;
         goToMessage(targetIndex);
+    } else if (e.code === 'KeyF') {
+        toggleFullscreen();
+        e.preventDefault();
     }
 });
 
