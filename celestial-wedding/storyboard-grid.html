@@ -135,7 +135,7 @@
             {
                 name: "分鏡 03 - 軌跡一 (MORE THAN...)",
                 time: "4.0秒",
-                html: getDistanceHTML("MORE THAN HALF A LIFETIME", 32, 7.0, true, false)
+                html: getDistanceHTML("MORE THAN HALF A LIFETIME", 32, 7.0, false, false)
             },
             {
                 name: "分鏡 04 - 軌跡二 (18 years)",
@@ -229,7 +229,7 @@
         slidesData.forEach((slide, idx) => {
             const card = document.createElement('div');
             card.className = 'storyboard-card';
-            let extraClass = (idx >= 2 && idx <= 15) ? 'alignment-adjusted' : '';
+            let extraClass = (idx >= 3 && idx <= 15) ? 'alignment-adjusted' : '';
             if (idx >= 3 && idx <= 8) extraClass += ' alignment-42';
             card.innerHTML = `
                 <div class="card-header">

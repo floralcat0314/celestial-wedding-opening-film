@@ -138,7 +138,7 @@ const messagesData = [
         type: 'custom',
         hideBackground: true,
         html: `
-            <div class="distance-layout alignment-adjusted">
+            <div class="distance-layout">
                 <strong>${twHTML}</strong>
                 <span class="subtitle">${subTwHTML}</span>
                 <div class="distance-graphic">
@@ -171,7 +171,7 @@ const messageElements = messagesData.map((data, idx) => {
     const div = document.createElement('div');
     div.className = 'message';
     if (data.type === 'custom') div.classList.add('custom-message');
-    if (idx >= 2 && idx <= 15) div.classList.add('alignment-adjusted');
+    if (idx >= 3 && idx <= 15) div.classList.add('alignment-adjusted');
     if (idx >= 3 && idx <= 8) div.classList.add('alignment-42');
     
     if (data.type === 'intro' || data.type === 'custom') {
