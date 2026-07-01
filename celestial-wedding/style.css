@@ -188,11 +188,18 @@ strong.english-quote {
     left: 50%;
     transform: translateX(-50%);
     margin-bottom: 2vh;
-    width: 8vh;
-    height: 8vh; /* Force consistent bounding box */
+    width: 10.5vh; /* Enlarged from 8vh to balance optical size of square icons */
+    height: 10.5vh; /* Enlarged from 8vh to balance optical size of square icons */
     object-fit: contain; /* Ensure scaling without distortion */
     filter: invert(1);
     opacity: 0.35; /* Subtle embellishment */
+}
+
+/* Custom optical sizing overrides for wedding badge logos (which fill the canvas more) */
+.message-icon.icon-婚禮1,
+.message-icon.icon-婚禮2 {
+    width: 8vh;
+    height: 8vh;
 }
 
 /* Intro frame specific styles */

@@ -180,7 +180,8 @@ const messageElements = messagesData.map((data, idx) => {
     } else {
         let html = '';
         if (data.img) {
-            html += `<img src="${data.img}" class="message-icon" />`;
+            let iconClass = data.img.split('/').pop().split('.')[0];
+            html += `<img src="${data.img}" class="message-icon icon-${iconClass}" />`;
         }
         if (data.text) {
             html += `<div class="text-content">${wrapTypewriter(data.text)}</div>`;
