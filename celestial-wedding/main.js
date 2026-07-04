@@ -140,9 +140,9 @@ const messagesData = [
         type: 'custom',
         hideBackground: true,
         html: `
-            <div class="distance-layout">
+            <div class="distance-layout alignment-adjusted alignment-42">
                 <strong>${twHTML}</strong>
-                <span class="subtitle">${subTwHTML}</span>
+                <span class="subtitle">&nbsp;</span>
                 <div class="distance-graphic">
                     <div class="planet earth" style="left: 0vw;"></div>
                     <div class="dots-container">
@@ -159,7 +159,7 @@ const messagesData = [
     getDistancePage("74 seasons", 74, 4.48), 
     getDistancePage("223 months", 223, 3.98), 
     getDistancePage("957 weeks", 52, 3.58),  
-    getDistancePage("6704 days", 365, 2.87),
+    getDistancePage("6,704 days", 365, 2.87),
     { text: "<strong class=\"english-quote\">Here and Henceforth</strong><br><span class=\"subtitle english-subtitle\">Hellen and Henry</span>", img: null },
     { text: "<strong class=\"english-quote\">Bonded in Devotion</strong><br><span class=\"subtitle english-subtitle\">Bites and Ding</span>", img: null },
     { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎各位的蒞臨</span>", img: "../婚禮2.jpg" },
@@ -178,8 +178,8 @@ const messageElements = messagesData.map((data, idx) => {
     const div = document.createElement('div');
     div.className = 'message';
     if (data.type === 'custom') div.classList.add('custom-message');
-    if (idx >= 3 && idx <= 17) div.classList.add('alignment-adjusted');
-    if (idx >= 3 && idx <= 17) div.classList.add('alignment-42');
+    if (idx >= 2 && idx <= 17) div.classList.add('alignment-adjusted');
+    if (idx >= 2 && idx <= 17) div.classList.add('alignment-42');
     
     if (data.type === 'intro' || data.type === 'custom') {
         div.innerHTML = data.html;
