@@ -62,7 +62,7 @@ function wrapTypewriter(htmlStr, startDelay = 0.2) {
             result += char;
         } else {
             result += `<span class="tw-char" style="--delay: ${delay}s">${char === ' ' ? '&nbsp;' : char}</span>`;
-            delay += 0.06;
+            delay += 0.08;
         }
     }
     return result;
@@ -161,10 +161,10 @@ const messagesData = [
     getDistancePage("6,574 days", 365, 2.87),// 80% of 3.58vw
     { text: "<strong class=\"english-quote\">Here and Henceforth</strong><br><span class=\"subtitle english-subtitle\">Hellen and Henry</span>", img: null },
     { text: "<strong class=\"english-quote\">Bonded in Devotion</strong><br><span class=\"subtitle english-subtitle\">Bites and Ding</span>", img: null },
-    { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎來到我們的宇宙</span>", img: "../婚禮2.jpg" },
+    { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎各位的蒞臨</span>", img: "../婚禮2.jpg" },
     { text: "<strong>請各位賓客優雅入座</strong><br><span class=\"subtitle\">儀式進行期間，請盡量避免走動</span>", img: "../入座1.png" },
-    { text: "<strong>請將手機調至靜音</strong><br><span class=\"subtitle\">避免鈴聲干擾儀式進行</span>", img: "../靜音2.jpg" },
-    { text: "<strong>請勿大聲喧嘩干擾儀式</strong><br><span class=\"subtitle\">將您的目光與專注，留給即將展開的篇章</span>", img: "../喧嘩2.jpg" },
+    { text: "<strong>將手機調整至靜音</strong><br><span class=\"subtitle\">避免鈴聲干擾儀式進行</span>", img: "../靜音2.jpg" },
+    { text: "<strong>勿大聲喧嘩干擾儀式</strong><br><span class=\"subtitle\">將您的目光與專注，留給即將展開的篇章</span>", img: "../喧嘩2.jpg" },
     { text: "<strong>歡迎拍照錄影</strong><br><span class=\"subtitle\">注意動線與安全，勿擋住攝影及錄影團隊</span>", img: "../攝影錄影1.jpg" },
     { text: "<strong>請盡情品嚐美味佳餚</strong><br><span class=\"subtitle\">享受我們用心為您安排的饗宴</span>", img: "../佳餚1.jpg" },
     { text: "<strong>喝酒不開車 開車不喝酒</strong><br><span class=\"subtitle\">開心出門，平安回家</span>", img: "../喝酒1.jpg" },
@@ -230,7 +230,7 @@ function goToMessage(index) {
     
     if (autoPlayTimer) clearTimeout(autoPlayTimer);
     
-    let displayTime = 2500; // Default fast rhythm for text pages
+    let displayTime = 3000; // Default rhythm for text/warning pages (Slides 08 to 17)
     if (index === 0) displayTime = 4000; // Pre-intro BD page
     else if (index === 1) displayTime = 5500; // Intro page needs time for cascading embellishments
     else if (index >= 2 && index <= 6) displayTime = 4000; // Distance graphic pages need 3.5s for sweep animation
@@ -280,7 +280,7 @@ window.addEventListener('keydown', (e) => {
             // Resume play: calculate display time for the current slide and schedule the next transition
             if (autoPlayTimer) clearTimeout(autoPlayTimer);
             let currentIndex = (currentMessageIndex - 1 + messagesData.length) % messagesData.length;
-            let displayTime = 2500;
+            let displayTime = 3000;
             if (currentIndex === 0) displayTime = 4000;
             else if (currentIndex === 1) displayTime = 5500;
             else if (currentIndex >= 2 && currentIndex <= 6) displayTime = 4000;
