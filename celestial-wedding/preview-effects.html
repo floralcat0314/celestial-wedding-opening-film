@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>文字特效預覽 - 18款古典電影感進場效果</title>
+    <!-- 引入專案本身的樣式以保持字體相容 -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 預覽頁面整體排版系統 */
+        body {
+            background-color: #121212;
+            color: #f0f0f0;
+            font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+
+        header {
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+            border-bottom: 1px solid #333;
+            padding-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: #dfc394;
+            margin: 0 0 10px 0;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #888;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .controls-top {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: #dfc394;
+            color: #121212;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-family: 'Cinzel', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            background-color: #f3e5ab;
+            box-shadow: 0 0 15px rgba(223, 195, 148, 0.4);
+        }
+
+        /* 預覽網格系統 */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 雙欄排版，方便並排對比 */
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 卡片設計 */
+        .effect-card {
+            background-color: #181818;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .effect-card:hover {
+            border-color: #dfc394;
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            background-color: #202020;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            margin: 0;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: #dfc394;
+            letter-spacing: 1px;
+        }
+
+        .card-meta {
+            font-size: 0.8rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* 模擬電影放映視窗 (16:9) */
+        .viewport-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #0d0d0d;
+            overflow: hidden;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .viewport-wrapper::before {
+            content: "16:9 VIEWPORT";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-family: monospace;
+            font-size: 10px;
+            color: #333;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .effect-description {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #aaa;
+            margin: 0 0 15px 0;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #252525;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            font-family: monospace;
+            font-size: 0.75rem;
+            background-color: #262626;
+            color: #dfc394;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+
+        .btn-replay {
+            background: transparent;
+            border: 1px solid #555;
+            color: #ccc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-replay:hover {
+            border-color: #dfc394;
+            color: #dfc394;
+            background-color: rgba(223, 195, 148, 0.05);
+        }
+
+        /* ----------------------------------------------------
+           18 種特效的專屬 CSS 動畫代碼
+        ---------------------------------------------------- */
+
+        /* 01. 晨曦羽化漸顯 (Morning Mist Bloom) */
+        .mist-title {
+            font-family: 'Cormorant Infant Regular', serif;
+            font-size: 4vw;
+            color: #f7f5f0;
+            letter-spacing: 6px;
+            display: inline-flex;
+            gap: 0.6em;
+            text-align: center;
+        }
+        .mist-title span {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(15px);
+            transform: translateY(2px);
+        }
+        .animate-01 .mist-title span {
+            animation: mistIn 3.5s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+            animation-delay: calc(var(--i) * 200ms);
+        }
+        @keyframes mistIn {
+            0% {
+                opacity: 0;
+                filter: blur(15px) brightness(1.5);
+            }
+            30% {
+                opacity: 0.6;
+                filter: blur(8px) brightness(1.2);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px) brightness(1);
+                transform: translateY(0);
+            }
+        }
+
+        /* 02. 鏡頭拉焦凝像 (Lens Depth Focus) */
+        .focus-breathing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 90%;
+        }
+        .focus-breathing .main-text {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5vw;
+            color: #ffffff;
+            opacity: 0;
+            filter: blur(25px);
+            letter-spacing: 20px;
+        }
+        .animate-02 .focus-breathing .main-text {
+            animation: lensFocusIn 4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+        .focus-breathing .sub-text {
+            font-family: 'Cormorant Infant Light', serif;
+            font-size: 1.4vw;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 8px;
+            margin-top: 10px;
+            opacity: 0;
+            filter: blur(10px);
+        }
+        .animate-02 .focus-breathing .sub-text {
+            animation: simpleFadeIn 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 1.2s;
+        }
+        @keyframes lensFocusIn {
+            0% {
+                opacity: 0;
+                filter: blur(25px);
+                letter-spacing: 20px;
+            }
+            50% {
+                opacity: 0.8;
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                letter-spacing: 8px;
+            }
+        }
+        @keyframes simpleFadeIn {
+            to { opacity: 1; filter: blur(0); }
+        }
+
+        /* 03. 稜鏡分光顯影 (Chromatic Dispersion) */
+        .prism-text {
+            font-family: 'Cormorant Infant Regular', serif;
+            font-size: 4.5vw;
+            color: #ffffff;
+            letter-spacing: 6px;
+            opacity: 0;
+            filter: blur(4px);
+            text-align: center;
+        }
+        .animate-03 .prism-text {
+            animation: prismReveal 3.2s cubic-bezier(0.1, 0.85, 0.25, 1) forwards;
+        }
+        @keyframes prismReveal {
+            0% {
+                opacity: 0;
+                filter: blur(8px);
+                text-shadow: 
+                    -6px 0 2px rgba(255, 45, 85, 0.7), 
+                     6px 0 2px rgba(0, 240, 255, 0.7);
+            }
+            30% {
+                opacity: 0.8;
+                filter: blur(3px);
+                text-shadow: 
+                    -3px 0 1px rgba(255, 45, 85, 0.5), 
+                     3px 0 1px rgba(0, 240, 255, 0.5);
+            }
+            70% {
+                text-shadow: 
+                    -1px 0 0.5px rgba(255, 45, 85, 0.3), 
+                     1px 0 0.5px rgba(0, 240, 255, 0.3);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                text-shadow: 0 0 0px rgba(0,0,0,0);
+            }
+        }
+
+        /* 04. 星軌微光飄移 (Astrolabe Horizon Drift) */
+        .astrolabe-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            text-align: center;
+        }
+        .drift-item {
+            font-family: 'Cormorant Infant Regular', serif;
+            color: #e5dec9;
+            font-size: 2.8vw;
+            letter-spacing: 8px;
+            opacity: 0;
+            transform: translateX(-20px);
+            filter: blur(10px);
+        }
+        .animate-04 .drift-item.delay-1 {
+            animation: slowDrift 4.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-04 .drift-item.delay-2 {
+            font-family: "Noto Serif TC", serif;
+            font-size: 2vw;
+            letter-spacing: 12px;
+            animation: slowDrift 4.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.8s;
+        }
+        @keyframes slowDrift {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateX(-20px);
+            }
+            40% {
+                opacity: 0.6;
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: translateX(0);
+            }
+        }
+
+        /* 05. 石雕鐫刻筆觸 (Chiseled Stroke Carving) */
+        .engraved-writing {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5vw;
+            letter-spacing: 6px;
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+        }
+        .engraved-writing span {
+            display: inline-block;
+            position: relative;
+            background: linear-gradient(135deg, 
+                #ffffff 0%, 
+                #ffffff 45%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                transparent 55%
+            );
+            background-size: 300% 100%;
+            background-position: 100% 0;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+        }
+        .animate-05 .engraved-writing span {
+            animation: carveStroke 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: calc(var(--i) * 140ms);
+        }
+        .engraved-writing span.space {
+            width: 0.4em;
+            opacity: 1;
+            -webkit-text-fill-color: initial;
+            background: none;
+        }
+        @keyframes carveStroke {
+            0% {
+                opacity: 0;
+                background-position: 100% 0;
+                filter: drop-shadow(0 0 0 rgba(0,0,0,0));
+            }
+            10% { opacity: 1; }
+            100% {
+                opacity: 1;
+                background-position: 0% 0;
+                filter: 
+                    drop-shadow(-1px -1px 0px rgba(0, 0, 0, 0.85)) 
+                    drop-shadow(1px 1px 0.5px rgba(255, 255, 255, 0.25));
+            }
+        }
+
+        /* 06. 手稿墨暈浮現 (Decaying Ink Dissolve) */
+        .ink-container {
+            filter: contrast(12) inherit;
+            display: inline-flex;
+            gap: 0.5em;
+            text-align: center;
+        }
+        .ink-word {
+            font-family: 'Cormorant Infant Regular', serif;
+            font-size: 4vw;
+            color: #e3dec3;
+            letter-spacing: 4px;
+            opacity: 0;
+            display: inline-block;
+            filter: blur(10px);
+        }
+        .animate-06 .ink-word {
+            animation: inkBleed 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        .animate-06 .ink-container span:nth-child(1) { animation-delay: 0.1s; }
+        .animate-06 .ink-container span:nth-child(2) { animation-delay: 0.4s; }
+        .animate-06 .ink-container span:nth-child(3) { animation-delay: 0.7s; }
+        .animate-06 .ink-container span:nth-child(4) { animation-delay: 1.0s; }
+        @keyframes inkBleed {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                text-shadow: 0 0 10px rgba(227, 222, 195, 0.9);
+            }
+            50% {
+                opacity: 0.7;
+                filter: blur(3px);
+                text-shadow: 0 0 3px rgba(227, 222, 195, 0.8);
+            }
+            100% {
+                opacity: 0.95;
+                filter: blur(0px);
+                text-shadow: none;
+            }
+        }
+
+        /* 07. 羽毛墨暈打字 (Enchanted Quill Typing) */
+        .quill-typewriter {
+            font-family: 'Cormorant Infant Regular', serif;
+            font-size: 4vw;
+            color: #e5dec9;
+            letter-spacing: 2px;
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+        }
+        .quill-typewriter span {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(5px);
+        }
+        .animate-07 .quill-typewriter span {
+            animation: quillType 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: calc(var(--i) * 120ms);
+        }
+        .quill-typewriter span.space {
+            width: 0.35em;
+            opacity: 1;
+            filter: none;
+        }
+        @keyframes quillType {
+            0% {
+                opacity: 0;
+                filter: blur(5px);
+                text-shadow: 0 0 8px rgba(229, 222, 201, 0.8);
+            }
+            30% {
+                opacity: 0.8;
+                filter: blur(2px);
+                text-shadow: 0 0 4px rgba(229, 222, 201, 0.6);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                text-shadow: 0 0 1px rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* 08. 暮光重疊淡入 (Vesper Narrative Stagger) */
+        .narrative-block {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            text-align: center;
+        }
+        .narrative-line-1 {
+            font-family: 'Cormorant Infant Regular', serif;
+            font-size: 3.6vw;
+            color: #ffffff;
+            letter-spacing: 6px;
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(10px);
+        }
+        .animate-08 .narrative-line-1 {
+            animation: narrativeFade 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        .narrative-line-2 {
+            font-family: 'Cormorant Infant Light', serif;
+            font-size: 2.2vw;
+            color: rgba(255, 255, 255, 0.75);
+            letter-spacing: 4px;
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(10px);
+        }
+        .animate-08 .narrative-line-2 {
+            animation: narrativeFade 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            animation-delay: 1.5s;
+        }
+        @keyframes narrativeFade {
+            to { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+
+        /* 09. 光學曝光打字 (Optical Exposure Typing) */
+        .exposure-typewriter {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5vw;
+            color: #ffffff;
+            letter-spacing: 4px;
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+        }
+        .exposure-typewriter span {
+            display: inline-block;
+            opacity: 0;
+            filter: brightness(3) blur(6px);
+        }
+        .animate-09 .exposure-typewriter span {
+            animation: exposureType 0.4s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+            animation-delay: calc(var(--i) * 100ms);
+        }
+        .exposure-typewriter span.space {
+            width: 0.4em;
+            opacity: 1;
+            filter: none;
+        }
+        @keyframes exposureType {
+            0% {
+                opacity: 0;
+                filter: brightness(3) blur(6px);
+            }
+            15% {
+                opacity: 1;
+                filter: brightness(2.5) blur(3px);
+            }
+            100% {
+                opacity: 1;
+                filter: brightness(1) blur(0px);
+            }
+        }
+
+        /* 10. 強逆光曝影效應 (Solar Flare Washout) */
+        .solar-flare {
+            font-family: 'Cinzel', serif;
+            font-size: 3.8vw;
+            letter-spacing: 8px;
+            color: #ffffff;
+            opacity: 0;
+            filter: blur(15px) brightness(3);
+            text-align: center;
+        }
+        .animate-10 .solar-flare {
+            animation: solarWash 4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        @keyframes solarWash {
+            0% {
+                opacity: 0;
+                filter: blur(15px) brightness(3);
+                text-shadow: 0 0 40px rgba(255, 255, 255, 1);
+            }
+            25% {
+                opacity: 0.9;
+                filter: blur(8px) brightness(2);
+                text-shadow: 
+                    0 0 25px rgba(255, 245, 220, 0.8),
+                    0 0 50px rgba(255, 255, 255, 0.6);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px) brightness(1);
+                text-shadow: 0 0 4px rgba(255, 255, 255, 0.15);
+            }
+        }
+
+        /* 11. 石刻光掠描繪 (Chiseled Light Sweep) */
+        .chiseled-sweep {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5vw;
+            letter-spacing: 8px;
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+        }
+        .chiseled-sweep span {
+            display: inline-block;
+            position: relative;
+            color: #ffffff;
+            opacity: 0;
+        }
+        .animate-11 .chiseled-sweep span {
+            animation: chiseledReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: calc(var(--i) * 150ms);
+        }
+        @keyframes chiseledReveal {
+            0% {
+                opacity: 0;
+                filter: blur(4px);
+                text-shadow: -10px 0 5px rgba(255, 255, 255, 0.8);
+            }
+            40% {
+                opacity: 0.8;
+                filter: blur(1px);
+                text-shadow: -2px 0 2px rgba(255, 255, 255, 0.6);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                text-shadow: 
+                    -1px -1px 0px rgba(0, 0, 0, 0.85), 
+                    1px 1px 0.5px rgba(255, 255, 255, 0.25);
+            }
+        }
+
+        /* 12. 風化石雕浮現 (Sandstone Sand-blasted) */
+        .sandstone-reveal {
+            font-family: 'Cinzel', serif;
+            font-size: 3.8vw;
+            color: #e5dec9;
+            letter-spacing: 12px;
+            opacity: 0;
+            filter: blur(12px) contrast(3);
+            text-shadow: 0 0 15px rgba(229, 222, 201, 0.8);
+            text-align: center;
+        }
+        .animate-12 .sandstone-reveal {
+            animation: sandDissolve 4s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+        }
+        @keyframes sandDissolve {
+            0% {
+                opacity: 0;
+                filter: blur(15px) contrast(4);
+                text-shadow: 0 0 20px rgba(229, 222, 201, 0.9), 5px 5px 10px rgba(0,0,0,0.5);
+            }
+            50% {
+                opacity: 0.6;
+                filter: blur(6px) contrast(2);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px) contrast(1);
+                text-shadow: 
+                    1px 1px 1px rgba(0,0,0,0.8), 
+                    -1px -1px 0.5px rgba(255,255,255,0.15);
+            }
+        }
+
+        /* 13. 羽尖絲跡描繪 (Feather Quill Outline) */
+        .quill-outline {
+            font-family: 'Cormorant Infant Regular', serif;
+            font-size: 4vw;
+            color: transparent;
+            letter-spacing: 4px;
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+        }
+        .quill-outline span {
+            display: inline-block;
+            opacity: 0;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+            filter: blur(1px);
+        }
+        .animate-13 .quill-outline span {
+            animation: outlineDraw 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: calc(var(--i) * 130ms);
+        }
+        @keyframes outlineDraw {
+            0% {
+                opacity: 0;
+                -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+                filter: blur(2px);
+            }
+            50% {
+                opacity: 0.8;
+                -webkit-text-stroke: 0.8px rgba(255, 255, 255, 0.9);
+                filter: blur(0.5px);
+            }
+            100% {
+                opacity: 1;
+                -webkit-text-stroke: 0px transparent;
+                -webkit-text-fill-color: #ffffff;
+                filter: blur(0px);
+                text-shadow: 0 0 2px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        /* 14. 凹版活字壓印 (Intaglio Letterpress Press) */
+        .letterpress-text {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5vw;
+            letter-spacing: 10px;
+            color: #e5dec9;
+            opacity: 0;
+            transform: translateY(-5px);
+            text-align: center;
+        }
+        .animate-14 .letterpress-text {
+            animation: pressDown 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes pressDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-5px);
+                text-shadow: 0 0 0 rgba(0,0,0,0);
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                text-shadow: 
+                    -1px -1px 1px rgba(0, 0, 0, 0.8), 
+                    1px 1px 1px rgba(255, 255, 255, 0.25);
+            }
+        }
+
+        /* 15. 木炭素描筆觸 (Charcoal Sketch Trace) */
+        .charcoal-sketch {
+            font-family: 'Cormorant Infant Regular', serif;
+            font-size: 4vw;
+            color: #f0ede6;
+            letter-spacing: 4px;
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+        }
+        .charcoal-sketch span {
+            display: inline-block;
+            opacity: 0;
+            transform: skewX(-10deg) translateY(2px);
+            filter: blur(2px) contrast(3);
+        }
+        .animate-15 .charcoal-sketch span {
+            animation: sketchDraw 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: calc(var(--i) * 110ms);
+        }
+        @keyframes sketchDraw {
+            0% {
+                opacity: 0;
+                transform: skewX(-10deg) translateY(2px);
+                filter: blur(3px) contrast(4);
+            }
+            50% {
+                opacity: 0.7;
+                filter: blur(1px) contrast(2);
+            }
+            100% {
+                opacity: 0.95;
+                transform: skewX(0deg) translateY(0);
+                filter: blur(0px) contrast(1);
+            }
+        }
+
+        /* 16. 紙凹白印浮雕 (White Stamp Emboss) */
+        .white-emboss {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5vw;
+            letter-spacing: 8px;
+            color: #ffffff;
+            opacity: 0;
+            text-align: center;
+        }
+        .animate-16 .white-emboss {
+            animation: stampReveal 3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        @keyframes stampReveal {
+            0% {
+                opacity: 0;
+                text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+                transform: translateY(-2px);
+            }
+            30% {
+                opacity: 0.5;
+                text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                text-shadow: 
+                    -1px -1px 0.5px rgba(255, 255, 255, 0.25), 
+                    1px 2px 1.5px rgba(0, 0, 0, 0.9);
+            }
+        }
+
+        /* 17. 羊皮紙刻筆劃 (Parchment Quill Scratch) */
+        .parchment-scratch {
+            font-family: 'Cormorant Infant Regular', serif;
+            font-size: 4vw;
+            color: #e5dec9;
+            letter-spacing: 5px;
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+        }
+        .parchment-scratch span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(1px);
+            filter: blur(1.5px) contrast(2);
+        }
+        .animate-17 .parchment-scratch span {
+            animation: quillScratch 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: calc(var(--i) * 140ms);
+        }
+        @keyframes quillScratch {
+            0% {
+                opacity: 0;
+                filter: blur(3px) contrast(3);
+                transform: translateY(1px) skewX(2deg);
+            }
+            50% {
+                opacity: 0.8;
+                filter: blur(1px) contrast(1.5);
+                transform: skewX(-1deg);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px) contrast(1);
+                transform: translateY(0) skewX(0deg);
+            }
+        }
+
+        /* 18. 日晷碑影對焦 (Solar Shadow Obelisk) */
+        .obelisk-shadow {
+            font-family: 'Cinzel', serif;
+            font-size: 3.8vw;
+            letter-spacing: 12px;
+            color: rgba(255, 255, 255, 0.95);
+            opacity: 0;
+            text-align: center;
+        }
+        .animate-18 .obelisk-shadow {
+            animation: sunMovement 4.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes sunMovement {
+            0% {
+                opacity: 0;
+                text-shadow: 
+                    30px 20px 20px rgba(0, 0, 0, 0.95), 
+                    0 0 10px rgba(255, 255, 255, 0);
+            }
+            30% {
+                opacity: 0.6;
+                text-shadow: 
+                    15px 10px 10px rgba(0, 0, 0, 0.7), 
+                    0 0 5px rgba(255, 255, 255, 0.2);
+            }
+            100% {
+                opacity: 1;
+                text-shadow: 
+                    2px 2px 1.5px rgba(0, 0, 0, 0.95), 
+                    -0.5px -0.5px 0.5px rgba(255, 255, 255, 0.15);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>18款古典浪漫電影感文字特效預覽</h1>
+        <p>雙擊此網頁即可在完全無網環境下進行離線動態調校。專為古典浪漫與星際敘事美學調配。</p>
+        <div class="controls-top">
+            <button class="btn-primary" onclick="replayAll()">重新播放全部效果</button>
+        </div>
+    </header>
+
+    <div class="preview-grid">
+
+        <!-- Card 1 -->
+        <div class="effect-card" id="card-01">
+            <div class="card-header">
+                <span class="card-title">01. 晨曦羽化漸顯 Morning Mist Bloom</span>
+                <span class="card-meta">傲慢與偏見風 / 溫潤朦朧</span>
+            </div>
+            <div class="viewport-wrapper animate-01" id="viewport-01">
+                <h1 class="mist-title">
+                    <span style="--i:1">Bonded</span>
+                    <span style="--i:2">in</span>
+                    <span style="--i:3">Devotion</span>
+                </h1>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    文字像被清晨草地上的霧氣籠罩，以 staggered 字詞順序逐一羽化散開至完全清晰。透過微幅的垂直 translateY 浮動，營造優雅的空氣感。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">blur()</span>
+                        <span class="tech-tag">stagger-delay</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('01')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="effect-card" id="card-02">
+            <div class="card-header">
+                <span class="card-title">02. 鏡頭拉焦凝像 Lens Depth Focus</span>
+                <span class="card-meta">愛的萬物論風 / 大光圈聚焦</span>
+            </div>
+            <div class="viewport-wrapper animate-02" id="viewport-02">
+                <div class="focus-breathing">
+                    <div class="main-text">THE THEORY OF LOVE</div>
+                    <div class="sub-text">A journey through light and space</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬高級焦距調整。字體由極度朦朧、散落開來的寬字距（letter-spacing: 20px）慢慢拉近對焦，最終鎖定成明朗清晰的優雅狀態，副標題以二次延遲淡入。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">letter-spacing</span>
+                        <span class="tech-tag">depth-of-field</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('02')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="effect-card" id="card-03">
+            <div class="card-header">
+                <span class="card-title">03. 稜鏡分光顯影 Chromatic Dispersion</span>
+                <span class="card-meta">變形寬銀幕鏡頭 / 邊緣色散</span>
+            </div>
+            <div class="viewport-wrapper animate-03" id="viewport-03">
+                <h1 class="prism-text">Here and Henceforth</h1>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬物理光學折射，進場瞬間文字左右兩側投射出高質感的紅/青色散光影，隨著焦點對準，色散完美重合至純淨無暇的白光。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">text-shadow</span>
+                        <span class="tech-tag">chromatic-aberration</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('03')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="effect-card" id="card-04">
+            <div class="card-header">
+                <span class="card-title">04. 星軌微光飄移 Astrolabe Horizon Drift</span>
+                <span class="card-meta">天體軌跡風 / 橫向漫行</span>
+            </div>
+            <div class="viewport-wrapper animate-04" id="viewport-04">
+                <div class="astrolabe-layout">
+                    <span class="drift-item delay-1">MORE THAN HALF A LIFETIME</span>
+                    <span class="drift-item delay-2">Seventy Two Seasons</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    契合宇宙主題，文字如星辰般在夜空中極為緩慢地橫向平移滑入，前段具有極長羽化留白，極具史詩般的莊嚴感。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">translate-x</span>
+                        <span class="tech-tag">linear-drift</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('04')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="effect-card" id="card-05">
+            <div class="card-header">
+                <span class="card-title">05. 石雕鐫刻筆觸 Chiseled Stroke Carving</span>
+                <span class="card-meta">石雕紀念碑 / 鐫刻雕版</span>
+            </div>
+            <div class="viewport-wrapper animate-05" id="viewport-05">
+                <div class="engraved-writing">
+                    <span style="--i:1">E</span>
+                    <span style="--i:2">T</span>
+                    <span style="--i:3">E</span>
+                    <span style="--i:4">R</span>
+                    <span style="--i:5">N</span>
+                    <span style="--i:6">A</span>
+                    <span style="--i:7">L</span>
+                    <span class="space">&nbsp;</span>
+                    <span style="--i:9">P</span>
+                    <span style="--i:10">R</span>
+                    <span style="--i:11">O</span>
+                    <span style="--i:12">M</span>
+                    <span style="--i:13">I</span>
+                    <span style="--i:14">N</span>
+                    <span style="--i:15">E</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬石雕鐫刻筆跡。字母逐個字元登場，每個字母採用 135deg 漸層掃掠，令筆畫如同被刻刀一筆一畫雕刻出來般自左上往右下顯影，最終呈現出立體浮雕（Relief Bevel）刻印紋理。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">stroke-carving</span>
+                        <span class="tech-tag">engraved-bevel</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('05')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="effect-card" id="card-06">
+            <div class="card-header">
+                <span class="card-title">06. 手稿墨暈浮現 Decaying Ink Dissolve</span>
+                <span class="card-meta">書信紙張感 / 墨水擴散</span>
+            </div>
+            <div class="viewport-wrapper animate-06" id="viewport-06">
+                <div class="ink-container">
+                    <span class="ink-word">Written</span>
+                    <span class="ink-word">in</span>
+                    <span class="ink-word">the</span>
+                    <span class="ink-word">Stars</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    使用 CSS contrast 與高斯模糊的混合技術，文字在進場時像是鋼筆墨水在老紙張纖維內慢慢暈開、液態聚集，最終凝結變乾成細密線條。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">contrast-smudge</span>
+                        <span class="tech-tag">organic-absorb</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('06')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="effect-card" id="card-07">
+            <div class="card-header">
+                <span class="card-title">07. 羽毛墨暈打字 Enchanted Quill Typing</span>
+                <span class="card-meta">傲慢與偏見風 / 濕墨書寫</span>
+            </div>
+            <div class="viewport-wrapper animate-07" id="viewport-07">
+                <div class="quill-typewriter">
+                    <span style="--i:1">A</span>
+                    <span class="space">&nbsp;</span>
+                    <span style="--i:3">B</span>
+                    <span style="--i:4">e</span>
+                    <span style="--i:5">a</span>
+                    <span style="--i:6">u</span>
+                    <span style="--i:7">t</span>
+                    <span style="--i:8">i</span>
+                    <span style="--i:9">f</span>
+                    <span style="--i:10">u</span>
+                    <span style="--i:11">l</span>
+                    <span class="space">&nbsp;</span>
+                    <span style="--i:13">M</span>
+                    <span style="--i:14">i</span>
+                    <span style="--i:15">n</span>
+                    <span style="--i:16">d</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬古典鋼筆書寫。字母逐個字元登場，伴隨短暫的液態墨水擴散（blur 與 text-shadow 擴散），隨後字跡凝聚乾燥定型，帶有溫潤優雅的書寫痕跡。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">character-type</span>
+                        <span class="tech-tag">quill-glow</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('07')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="effect-card" id="card-08">
+            <div class="card-header">
+                <span class="card-title">08. 暮光重疊淡入 Vesper Narrative Stagger</span>
+                <span class="card-meta">預告片節奏 / 雙重敘事</span>
+            </div>
+            <div class="viewport-wrapper animate-08" id="viewport-08">
+                <div class="narrative-block">
+                    <div class="narrative-line-1">Bonded in devotion</div>
+                    <div class="narrative-line-2">Here and henceforth</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    適合呈現深層對白。第一句主標題優雅浮現後在原地靜止，第二句副標題像迴聲般，隔一段延遲時間（1.5s）後才優雅浮現，創造富有呼吸感的詩意節奏。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">double-line-stagger</span>
+                        <span class="tech-tag">narrative-delay</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('08')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="effect-card" id="card-09">
+            <div class="card-header">
+                <span class="card-title">09. 光學曝光打字 Optical Exposure Typing</span>
+                <span class="card-meta">愛的萬物論風 / 幀級曝光</span>
+            </div>
+            <div class="viewport-wrapper animate-09" id="viewport-09">
+                <div class="exposure-typewriter">
+                    <span style="--i:1">C</span>
+                    <span style="--i:2">E</span>
+                    <span style="--i:3">L</span>
+                    <span style="--i:4">E</span>
+                    <span style="--i:5">S</span>
+                    <span style="--i:6">T</span>
+                    <span style="--i:7">I</span>
+                    <span style="--i:8">A</span>
+                    <span style="--i:9">L</span>
+                    <span class="space">&nbsp;</span>
+                    <span style="--i:11">T</span>
+                    <span style="--i:12">I</span>
+                    <span style="--i:13">M</span>
+                    <span style="--i:14">E</span>
+                    <span style="--i:15">L</span>
+                    <span style="--i:16">E</span>
+                    <span style="--i:17">S</span>
+                    <span style="--i:18">S</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬老膠卷放映機逐幀打印文字的曝光效應。文字逐字元列印登場，每一字元被「打印」的瞬間會發出短暫的高亮曝光（brightness）與柔光，隨後回歸溫潤白色。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">exposure-flash</span>
+                        <span class="tech-tag">cinematic-printer</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('09')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="effect-card" id="card-10">
+            <div class="card-header">
+                <span class="card-title">10. 強逆光曝影效應 Solar Flare Washout</span>
+                <span class="card-meta">自然光暈風 / 鏡頭過曝</span>
+            </div>
+            <div class="viewport-wrapper animate-10" id="viewport-10">
+                <h1 class="solar-flare">IN THE NAME OF LOVE</h1>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    自然日光直射鏡頭產生的耀斑現象。文字在進場時伴隨極高亮度的過曝眩光與大模糊，隨著焦段校準與曝光回歸正常，才展現出潔白精緻的本體。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">filter-brightness</span>
+                        <span class="tech-tag">solar-glow</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('10')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="effect-card" id="card-11">
+            <div class="card-header">
+                <span class="card-title">11. 石刻光掠描繪 Chiseled Light Sweep</span>
+                <span class="card-meta">碑壁光掠風 / 雕痕顯影</span>
+            </div>
+            <div class="viewport-wrapper animate-11" id="viewport-11">
+                <div class="chiseled-sweep">
+                    <span style="--i:1">E</span>
+                    <span style="--i:2">T</span>
+                    <span style="--i:3">E</span>
+                    <span style="--i:4">R</span>
+                    <span style="--i:5">N</span>
+                    <span style="--i:6">A</span>
+                    <span style="--i:7">L</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬石刻上的側光掠過。純白文字逐個字元登場，伴隨自左向右的光束掃描，在字槽邊緣凝聚下深刻的黑影與亮邊浮雕輪廓。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">chiseled-light</span>
+                        <span class="tech-tag">relief-reveal</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('11')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="effect-card" id="card-12">
+            <div class="card-header">
+                <span class="card-title">12. 風化石雕浮現 Sandstone Sand-blasted</span>
+                <span class="card-meta">自然風沙風 / 顆粒消解</span>
+            </div>
+            <div class="viewport-wrapper animate-12" id="viewport-12">
+                <h1 class="sandstone-reveal">CELESTIAL</h1>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬石刻上的浮沙被強風吹散的風化過程。進場時具重度顆粒感與高模糊，隨後沙粒拂去，顯露出凹凸分明的堅硬鐫刻邊界。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">sand-dissolve</span>
+                        <span class="tech-tag">contrast-sand</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('12')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 13 -->
+        <div class="effect-card" id="card-13">
+            <div class="card-header">
+                <span class="card-title">13. 羽尖絲跡描繪 Feather Quill Outline</span>
+                <span class="card-meta">細羽描線風 / 絲線盈滿</span>
+            </div>
+            <div class="viewport-wrapper animate-13" id="viewport-13">
+                <div class="quill-outline">
+                    <span style="--i:1">W</span>
+                    <span style="--i:2">r</span>
+                    <span style="--i:3">i</span>
+                    <span style="--i:4">t</span>
+                    <span style="--i:5">t</span>
+                    <span style="--i:6">e</span>
+                    <span style="--i:7">n</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    精細白色鋼筆絲線勾勒。字母起手以極細的純白髮絲輪廓（text-stroke）登場，隨後筆劃中心以光速填滿實心純白，乾淨且充滿儀式感。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">quill-stroke</span>
+                        <span class="tech-tag">outline-fill</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('13')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 14 -->
+        <div class="effect-card" id="card-14">
+            <div class="card-header">
+                <span class="card-title">14. 凹版活字壓印 Intaglio Letterpress Press</span>
+                <span class="card-meta">重力機械印 / 凹陷浮雕</span>
+            </div>
+            <div class="viewport-wrapper animate-14" id="viewport-14">
+                <h1 class="letterpress-text">ETERNAL PROMISE</h1>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬活字凸版重壓。文字不帶任何模糊，直接垂直下壓印入手工手工紙內部，瞬間形成上高光、下陰影的厚實下陷 Relief 刻印質感。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">letterpress</span>
+                        <span class="tech-tag">3d-deboss</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('14')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 15 -->
+        <div class="effect-card" id="card-15">
+            <div class="card-header">
+                <span class="card-title">15. 木炭素描筆觸 Charcoal Sketch Trace</span>
+                <span class="card-meta">大師手繪風 / 碳粉飛白</span>
+            </div>
+            <div class="viewport-wrapper animate-15" id="viewport-15">
+                <div class="charcoal-sketch">
+                    <span style="--i:1">S</span>
+                    <span style="--i:2">t</span>
+                    <span style="--i:3">a</span>
+                    <span style="--i:4">r</span>
+                    <span style="--i:5">r</span>
+                    <span style="--i:6">y</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬粗糙木炭條在畫紙上的刮擦。進場字元帶有乾枯飛白的斜角 skew 抖動，伴隨飛白對比，隨後手繪質感線條迅速回正定型。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">skew-draw</span>
+                        <span class="tech-tag">charcoal-grain</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('15')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 16 -->
+        <div class="effect-card" id="card-16">
+            <div class="card-header">
+                <span class="card-title">16. 紙凹白印浮雕 White Stamp Emboss</span>
+                <span class="card-meta">凹版鋼印風 / 無色雕版</span>
+            </div>
+            <div class="viewport-wrapper animate-16" id="viewport-16">
+                <h1 class="white-emboss">SEALED WITH LOVE</h1>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬重磅手工紙凹版無色鋼印。純白文字伴隨微小下壓動態登場，高光與影子迅速聚焦，形成凸立於紙面、帶有實體厚度的白印質感。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">blind-emboss</span>
+                        <span class="tech-tag">white-press</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('16')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 17 -->
+        <div class="effect-card" id="card-17">
+            <div class="card-header">
+                <span class="card-title">17. 羊皮紙刻筆劃 Parchment Quill Scratch</span>
+                <span class="card-meta">阻尼書寫風 / 羊皮凹痕</span>
+            </div>
+            <div class="viewport-wrapper animate-17" id="viewport-17">
+                <div class="parchment-scratch">
+                    <span style="--i:1">M</span>
+                    <span style="--i:2">e</span>
+                    <span style="--i:3">m</span>
+                    <span style="--i:4">o</span>
+                    <span style="--i:5">i</span>
+                    <span style="--i:6">r</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬硬筆尖在皮革羊皮紙上的粗糙摩擦書寫。每個字母進場均有極短暫的阻尼感微震（skewX 偏轉）與殘墨抖動，最後自然平順顯影。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">quill-scratch</span>
+                        <span class="tech-tag">parchment-feel</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('17')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 18 -->
+        <div class="effect-card" id="card-18">
+            <div class="card-header">
+                <span class="card-title">18. 日晷碑影對焦 Solar Shadow Obelisk</span>
+                <span class="card-meta">碑銘日影風 / 日晷軌跡</span>
+            </div>
+            <div class="viewport-wrapper animate-18" id="viewport-18">
+                <h1 class="obelisk-shadow">CELESTIAL TIMELESS</h1>
+            </div>
+            <div class="card-body">
+                <p class="effect-description">
+                    模擬光照移過紀念碑文字。進場初期文字拖著極長、偏斜且模糊的夕陽陰影，隨陽光移至正午，長影緩緩拉回、縮短並縮聚至字底，形成清亮結實的刻痕。
+                </p>
+                <div class="card-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">sun-obelisk</span>
+                        <span class="tech-tag">shadow-focus</span>
+                    </div>
+                    <button class="btn-replay" onclick="replayEffect('18')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        重播
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 單獨重播某一個窗格的效果
+        function replayEffect(id) {
+            const viewport = document.getElementById('viewport-' + id);
+            const animationClass = 'animate-' + id;
+            
+            // 移除動畫類別，強迫瀏覽器重置渲染
+            viewport.classList.remove(animationClass);
+            
+            // 觸發重繪 (Reflow)
+            void viewport.offsetWidth;
+            
+            // 重新加上動畫類別
+            viewport.classList.add(animationClass);
+        }
+
+        // 重新播放全部效果 (更新為 18 組)
+        function replayAll() {
+            for (let i = 1; i <= 18; i++) {
+                const id = i < 10 ? '0' + i : '' + i;
+                replayEffect(id);
+            }
+        }
+
+        // 當頁面載入完畢，自動啟動一次全部效果
+        window.addEventListener('DOMContentLoaded', () => {
+            replayAll();
+        });
+    </script>
+</body>
+</html>
