@@ -98,7 +98,8 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0, staggerSpan = 0
                     <div class="dots-container">
                         ${Array(dotsCount).fill(0).map((_, i) => {
                             let delay = 0.2 + (i / Math.max(1, dotsCount - 1)) * 2.0;
-                            return `<div class="earth-dot" style="--delay: ${delay.toFixed(3)}s; width: ${dotSize}vw; height: ${dotSize}vw; flex-shrink: 0;"></div>`;
+                            let leftPercent = (i / Math.max(1, dotsCount - 1)) * 100;
+                            return `<div class="earth-dot" style="--delay: ${delay.toFixed(3)}s; left: ${leftPercent.toFixed(3)}%; width: ${dotSize}vw; height: ${dotSize}vw;"></div>`;
                         }).join('')}
                     </div>
                 </div>
@@ -148,7 +149,8 @@ const messagesData = [
                     <div class="dots-container">
                         ${Array(32).fill(0).map((_, i) => {
                             let delay = 0.2 + (i / 31) * 2.0;
-                            return `<div class="earth-dot" style="--delay: ${delay.toFixed(3)}s;"></div>`;
+                            let leftPercent = (i / 31) * 100;
+                            return `<div class="earth-dot" style="--delay: ${delay.toFixed(3)}s; left: ${leftPercent.toFixed(3)}%;"></div>`;
                         }).join('')}
                     </div>
                 </div>

@@ -235,7 +235,10 @@
                     <div class="distance-graphic" style="opacity:1;">
                         <div class="planet earth" style="width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw; opacity:1;"></div>
                         <div class="dots-container" style="opacity:1;">
-                            ${Array(dotsCount).fill(0).map((_, i) => `<div class="earth-dot" style="--i: ${i}; width: ${dotSize}vw; height: ${dotSize}vw; flex-shrink: 0; opacity: 1;"></div>`).join('')}
+                            ${Array(dotsCount).fill(0).map((_, i) => {
+                                let leftPercent = (i / Math.max(1, dotsCount - 1)) * 100;
+                                return `<div class="earth-dot" style="left: ${leftPercent.toFixed(3)}%; width: ${dotSize}vw; height: ${dotSize}vw; opacity: 1;"></div>`;
+                            }).join('')}
                         </div>
                     </div>
                 </div>
