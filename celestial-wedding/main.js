@@ -62,7 +62,7 @@ function wrapTypewriter(htmlStr, startDelay = 0.2) {
             result += char;
         } else {
             result += `<span class="tw-char" style="--delay: ${delay}s">${char === ' ' ? '&nbsp;' : char}</span>`;
-            delay += 0.08;
+            delay += 0.10;
         }
     }
     return result;
@@ -158,7 +158,7 @@ const messagesData = [
     getDistancePage("18 years", 18, 5.60),   // 80% of 7.0vw
     getDistancePage("74 seasons", 74, 4.48), 
     getDistancePage("223 months", 223, 3.98), 
-    getDistancePage("957 weeks", 52, 3.58),  
+    getDistancePage("957 weeks", 957, 3.58),  
     getDistancePage("6,704 days", 365, 2.87),
     { text: "<strong class=\"english-quote\">Here and Henceforth</strong><br><span class=\"subtitle english-subtitle\">Hellen and Henry</span>", img: null },
     { text: "<strong class=\"english-quote\">Bonded in Devotion</strong><br><span class=\"subtitle english-subtitle\">Bites and Ding</span>", img: null },
@@ -231,10 +231,10 @@ function goToMessage(index) {
     
     if (autoPlayTimer) clearTimeout(autoPlayTimer);
     
-    let displayTime = 3000; // Default rhythm for text/warning pages (Slides 08 to 17)
+    let displayTime = 3500; // Default rhythm for warning pages (Slides 11 to 18)
     if (index === 0) displayTime = 4000; // Pre-intro BD page
     else if (index === 1) displayTime = 5500; // Intro page needs time for cascading embellishments
-    else if (index >= 2 && index <= 7) displayTime = 4000; // Distance graphic pages need 3.5s for sweep animation
+    else if (index >= 2 && index <= 9) displayTime = 4000; // Distance slides & quote slides (Slides 03 to 10)
     
     if (!isPaused) {
         autoPlayTimer = setTimeout(showNextMessage, displayTime);
@@ -281,10 +281,10 @@ window.addEventListener('keydown', (e) => {
             // Resume play: calculate display time for the current slide and schedule the next transition
             if (autoPlayTimer) clearTimeout(autoPlayTimer);
             let currentIndex = (currentMessageIndex - 1 + messagesData.length) % messagesData.length;
-            let displayTime = 3000;
+            let displayTime = 3500;
             if (currentIndex === 0) displayTime = 4000;
             else if (currentIndex === 1) displayTime = 5500;
-            else if (currentIndex >= 2 && currentIndex <= 7) displayTime = 4000;
+            else if (currentIndex >= 2 && currentIndex <= 9) displayTime = 4000;
             
             autoPlayTimer = setTimeout(showNextMessage, displayTime);
         } else {
