@@ -24,7 +24,7 @@ for (let char of "A LIFETIME") {
 
 let subTwHTML = "";
 twDelay += 0.2; // Pause slightly before typing subtitle
-for (let char of "18 years, 939 weeks, 6,574 days") {
+for (let char of "18 years, 223 months, 957 weeks, 6704 days") {
     subTwHTML += `<span class="tw-char" style="--delay: ${twDelay}s">${char === ' ' ? '&nbsp;' : char}</span>`;
     twDelay += 0.04; // slightly faster
 }
@@ -92,7 +92,7 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0, staggerSpan = 0
         hideBackground: true,
         html: `
             <div class="distance-layout alignment-adjusted alignment-42">
-                <strong class="english-quote">${titleHTML}</strong><br><span class="subtitle">&nbsp;</span>
+                <strong>${titleHTML}</strong><br><span class="subtitle">&nbsp;</span>
                 <div class="distance-graphic">
                     <div class="planet earth" style="width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw;"></div>
                     <div class="dots-container">
@@ -156,9 +156,10 @@ const messagesData = [
         `
     },
     getDistancePage("18 years", 18, 5.60),   // 80% of 7.0vw
-    getDistancePage("72 seasons", 72, 4.48), // 80% of 5.6vw
-    getDistancePage("939 weeks", 52, 3.58),  // 80% of 4.48vw
-    getDistancePage("6,574 days", 365, 2.87),// 80% of 3.58vw
+    getDistancePage("74 seasons", 74, 4.48), 
+    getDistancePage("223 months", 223, 3.98), 
+    getDistancePage("957 weeks", 52, 3.58),  
+    getDistancePage("6704 days", 365, 2.87),
     { text: "<strong class=\"english-quote\">Here and Henceforth</strong><br><span class=\"subtitle english-subtitle\">Hellen and Henry</span>", img: null },
     { text: "<strong class=\"english-quote\">Bonded in Devotion</strong><br><span class=\"subtitle english-subtitle\">Bites and Ding</span>", img: null },
     { text: "<strong>婚禮即將開始</strong><br><span class=\"subtitle\">歡迎各位的蒞臨</span>", img: "../婚禮2.jpg" },
@@ -177,8 +178,8 @@ const messageElements = messagesData.map((data, idx) => {
     const div = document.createElement('div');
     div.className = 'message';
     if (data.type === 'custom') div.classList.add('custom-message');
-    if (idx >= 3 && idx <= 16) div.classList.add('alignment-adjusted');
-    if (idx >= 3 && idx <= 16) div.classList.add('alignment-42');
+    if (idx >= 3 && idx <= 17) div.classList.add('alignment-adjusted');
+    if (idx >= 3 && idx <= 17) div.classList.add('alignment-42');
     
     if (data.type === 'intro' || data.type === 'custom') {
         div.innerHTML = data.html;
@@ -233,7 +234,7 @@ function goToMessage(index) {
     let displayTime = 3000; // Default rhythm for text/warning pages (Slides 08 to 17)
     if (index === 0) displayTime = 4000; // Pre-intro BD page
     else if (index === 1) displayTime = 5500; // Intro page needs time for cascading embellishments
-    else if (index >= 2 && index <= 6) displayTime = 4000; // Distance graphic pages need 3.5s for sweep animation
+    else if (index >= 2 && index <= 7) displayTime = 4000; // Distance graphic pages need 3.5s for sweep animation
     
     if (!isPaused) {
         autoPlayTimer = setTimeout(showNextMessage, displayTime);
@@ -283,7 +284,7 @@ window.addEventListener('keydown', (e) => {
             let displayTime = 3000;
             if (currentIndex === 0) displayTime = 4000;
             else if (currentIndex === 1) displayTime = 5500;
-            else if (currentIndex >= 2 && currentIndex <= 6) displayTime = 4000;
+            else if (currentIndex >= 2 && currentIndex <= 7) displayTime = 4000;
             
             autoPlayTimer = setTimeout(showNextMessage, displayTime);
         } else {
