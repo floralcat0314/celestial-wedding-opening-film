@@ -84,8 +84,8 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0, staggerSpan = 0
         titleHTML += `<span class="tw-char" style="--delay: ${delay.toFixed(3)}s">${char === ' ' ? '&nbsp;' : char}</span>`;
     }
     
-    // Center alignment offset: new center at 25% screen width (15vw relative to container)
-    let leftPos = 15 - earthSize / 2;
+    // Center alignment offset: original center is 3.5vw (first dot center)
+    let leftPos = 3.5 - earthSize / 2;
     
     return {
         type: 'custom',
@@ -144,7 +144,7 @@ const messagesData = [
                 <strong>${twHTML}</strong>
                 <span class="subtitle">${subTwHTML}</span>
                 <div class="distance-graphic">
-                    <div class="planet earth" style="left: 11.5vw;"></div>
+                    <div class="planet earth" style="left: 0vw;"></div>
                     <div class="dots-container">
                         ${Array(32).fill(0).map((_, i) => {
                             let delay = 0.2 + (i / 31) * 2.0;

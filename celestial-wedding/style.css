@@ -593,12 +593,12 @@ strong.english-quote {
         animation-timing-function: linear;
     }
     97% {
-        transform: translateY(-50%) translateX(64.4vw) scale(1);
+        transform: translateY(-50%) translateX(75.9vw) scale(1);
         opacity: 1;
         animation-timing-function: ease-in;
     }
     100% {
-        transform: translateY(-50%) translateX(64.4vw) scale(0);
+        transform: translateY(-50%) translateX(75.9vw) scale(0);
         opacity: 0;
     }
 }

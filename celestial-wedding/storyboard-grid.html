@@ -80,7 +80,7 @@
         }
         /* Show earth halo at the end of its sweep so we see the full line */
         .actual-slide .planet.earth {
-            transform: translateY(-50%) translateX(64.4vw) scale(1) !important;
+            transform: translateY(-50%) translateX(75.9vw) scale(1) !important;
             opacity: 1 !important;
             animation: none !important;
         }
@@ -222,7 +222,7 @@
             let dotSize = 0.5;
             if (dotsCount > 100) dotSize = 0.15;
             else if (dotsCount > 50) dotSize = 0.3;
-            let leftPos = 15 - earthSize / 2;
+            let leftPos = 3.5 - earthSize / 2;
             let adjClass = (isAdjusted ? 'alignment-adjusted' : '') + (is42 ? ' alignment-42' : '');
             return `
                 <div class="distance-layout ${adjClass}" style="opacity:1;">
