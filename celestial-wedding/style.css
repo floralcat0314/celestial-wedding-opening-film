@@ -520,7 +520,12 @@ strong.english-quote {
     height: 1px;
     background-color: rgba(255,255,255,0.2);
     z-index: 1;
-    transform: translateY(-50%);
+    transform: translateY(-50%) scaleX(1);
+    transform-origin: left center;
+}
+.message.active .distance-graphic::before {
+    transform-origin: left center;
+    animation: drawLine 0.2s linear forwards;
 }
 .planet {
     border-radius: 50%;
@@ -559,6 +564,12 @@ strong.english-quote {
     border-radius: 50%;
     opacity: 1;
 }
+.message.active .earth-dot {
+    opacity: 0;
+    transform: scale(0);
+    animation: popInDot 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: var(--delay);
+}
 
 /* Distance Graphic Sweep Animation */
 .planet.moon {
@@ -566,8 +577,8 @@ strong.english-quote {
 }
 
 .message.active .planet.earth {
-    animation: sweepEarth var(--sweep-duration, 3s) both;
-    animation-delay: 0.2s; /* Sync with typewriter start */
+    animation: sweepEarth 2.5s both;
+    animation-delay: 0.5s; /* Starts at 0.5s (0.2s line draw + 0.3s dots reach 25%) */
 }
 
 @keyframes sweepEarth {
@@ -582,12 +593,12 @@ strong.english-quote {
         animation-timing-function: linear;
     }
     97% {
-        transform: translateY(-50%) translateX(75.9vw) scale(1);
+        transform: translateY(-50%) translateX(64.4vw) scale(1);
         opacity: 1;
         animation-timing-function: ease-in;
     }
     100% {
-        transform: translateY(-50%) translateX(75.9vw) scale(0);
+        transform: translateY(-50%) translateX(64.4vw) scale(0);
         opacity: 0;
     }
 }
@@ -634,7 +645,7 @@ strong.english-quote {
 }
 
 @keyframes popInDot {
-    0% { opacity: 0; transform: scale(0.5); }
+    0% { opacity: 0; transform: scale(0); }
     100% { opacity: 1; transform: scale(1); }
 }
 

@@ -73,7 +73,6 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0, staggerSpan = 0
     if (dotsCount > 100) dotSize = 0.15;
     else if (dotsCount > 50) dotSize = 0.3;
     
-    const targetDuration = 2.8; // Slow down and stretch animation to 2.8s
     const startDelay = 0.2;
     
     // Distribute character typewriter delays evenly to allow smooth overlapping blooms
@@ -85,8 +84,8 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0, staggerSpan = 0
         titleHTML += `<span class="tw-char" style="--delay: ${delay.toFixed(3)}s">${char === ' ' ? '&nbsp;' : char}</span>`;
     }
     
-    // Center alignment offset: original center is 3.5vw
-    let leftPos = 3.5 - earthSize / 2;
+    // Center alignment offset: new center at 25% screen width (15vw relative to container)
+    let leftPos = 15 - earthSize / 2;
     
     return {
         type: 'custom',
@@ -95,9 +94,12 @@ function getDistancePage(title, dotsCount = 32, earthSize = 7.0, staggerSpan = 0
             <div class="distance-layout alignment-adjusted alignment-42">
                 <strong class="english-quote">${titleHTML}</strong><br><span class="subtitle">&nbsp;</span>
                 <div class="distance-graphic">
-                    <div class="planet earth" style="animation-duration: ${targetDuration}s; width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw;"></div>
+                    <div class="planet earth" style="width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw;"></div>
                     <div class="dots-container">
-                        ${Array(dotsCount).fill(0).map((_, i) => `<div class="earth-dot" style="--i: ${i}; width: ${dotSize}vw; height: ${dotSize}vw; flex-shrink: 0;"></div>`).join('')}
+                        ${Array(dotsCount).fill(0).map((_, i) => {
+                            let delay = 0.2 + (i / Math.max(1, dotsCount - 1)) * 2.0;
+                            return `<div class="earth-dot" style="--delay: ${delay.toFixed(3)}s; width: ${dotSize}vw; height: ${dotSize}vw; flex-shrink: 0;"></div>`;
+                        }).join('')}
                     </div>
                 </div>
             </div>
@@ -142,9 +144,12 @@ const messagesData = [
                 <strong>${twHTML}</strong>
                 <span class="subtitle">${subTwHTML}</span>
                 <div class="distance-graphic">
-                    <div class="planet earth"></div>
+                    <div class="planet earth" style="left: 11.5vw;"></div>
                     <div class="dots-container">
-                        ${Array(32).fill(0).map((_, i) => `<div class="earth-dot" style="--i: ${i};"></div>`).join('')}
+                        ${Array(32).fill(0).map((_, i) => {
+                            let delay = 0.2 + (i / 31) * 2.0;
+                            return `<div class="earth-dot" style="--delay: ${delay.toFixed(3)}s;"></div>`;
+                        }).join('')}
                     </div>
                 </div>
             </div>
