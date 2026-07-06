@@ -46,7 +46,7 @@ introLines.forEach((line, lineIdx) => {
     }
 });
 
-function wrapTypewriter(htmlStr, startDelay = 0.2) {
+function wrapTypewriter(htmlStr, startDelay = 0.2, subtitleStagger = 0) {
     let result = '';
     let inTag = false;
     let delay = startDelay;
@@ -55,6 +55,9 @@ function wrapTypewriter(htmlStr, startDelay = 0.2) {
         if (char === '<') {
             inTag = true;
             result += char;
+            if (subtitleStagger > 0 && htmlStr.slice(i, i + 21) === '<span class="subtitle') {
+                delay += subtitleStagger;
+            }
         } else if (char === '>') {
             inTag = false;
             result += char;
@@ -192,7 +195,11 @@ const messageElements = messagesData.map((data, idx) => {
             html += `<img src="${data.img}" class="message-icon icon-${iconClass}" />`;
         }
         if (data.text) {
-            html += `<div class="text-content">${wrapTypewriter(data.text)}</div>`;
+            let stagger = 0;
+            if (idx === 8) { // Index 8 is Slide 09 - 短句一 (Bites & Ding)
+                stagger = 1.5;
+            }
+            html += `<div class="text-content">${wrapTypewriter(data.text, 0.2, stagger)}</div>`;
         }
         div.innerHTML = html;
     }
