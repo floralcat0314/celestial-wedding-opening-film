@@ -209,13 +209,13 @@
             {
                 name: "分鏡 12 - 提醒二 (入座)",
                 duration: 3500,
-                text: '<strong>請各位賓客優雅入座</strong><br><span class="subtitle">儀式進行期間，請盡量避免走動</span>',
+                text: '<strong>請優雅入席</strong><br><span class="subtitle">讓時間，為愛靜默停駐</span>',
                 img: "../入座1.png"
             },
             {
                 name: "分鏡 13 - 提醒三 (靜音)",
                 duration: 3500,
-                text: '<strong>將手機調整至靜音</strong><br><span class="subtitle">避免鈴聲干擾儀式進行</span>',
+                text: '<strong>請將手機調至靜音</strong><br><span class="subtitle">讓每一句誓言，被完整聽見</span>',
                 img: "../靜音2.jpg"
             },
             {
@@ -227,7 +227,7 @@
             {
                 name: "分鏡 15 - 提醒五 (拍攝)",
                 duration: 3500,
-                text: '<strong>歡迎拍照錄影</strong><br><span class="subtitle">注意動線與安全，勿擋住攝影及錄影團隊</span>',
+                text: '<strong>歡迎留下此刻的影像</strong><br><span class="subtitle">也請將目光，留給眼前正在發生的一切</span>',
                 img: "../攝影錄影1.jpg"
             },
             {
@@ -239,7 +239,7 @@
             {
                 name: "分鏡 17 - 提醒七 (喝酒)",
                 duration: 3500,
-                text: '<strong>喝酒不開車 開車不喝酒</strong><br><span class="subtitle">開心出門，平安回家</span>',
+                text: '<strong>若今日舉杯 請勿駕車</strong><br><span class="subtitle">願每一段歸途，皆有平安相伴</span>',
                 img: "../喝酒1.jpg"
             },
             {
