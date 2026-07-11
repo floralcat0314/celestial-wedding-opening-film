@@ -129,7 +129,7 @@
         slidesData.forEach((slide, idx) => {
             const card = document.createElement("div");
             card.className = "storyboard-card";
-            const extraClass = idx >= 2 && idx <= 23 ? "alignment-adjusted alignment-42" : "";
+            const extraClass = idx >= 2 && idx <= 21 ? "alignment-adjusted alignment-42" : "";
             const previewUrl = `index.html?slide=${idx + 1}`;
             card.innerHTML = `
                 <div class="card-header">

@@ -243,39 +243,29 @@
                 img: "../喝酒1.jpg"
             },
             {
-                name: "分鏡 18 - 提醒八 (啟航)",
+                name: "分鏡 18 - 短句三 (AND NOW, THIS DAY)",
                 duration: 3500,
-                text: '<strong>接下來</strong><br><span class="subtitle">讓我們屏息以待</span>'
+                text: '<strong class="english-quote">AND NOW, THIS DAY</strong><br><span class="subtitle">接下來</span>'
             },
             {
-                name: "分鏡 19 - 提醒九 (見證)",
+                name: "分鏡 19 - 短句四 (LET US BEAR WITNESS)",
                 duration: 3500,
-                text: '<strong>共同見證</strong>'
+                text: '<strong class="english-quote">LET US BEAR WITNESS</strong><br><span class="subtitle">讓我們共同見證</span>'
             },
             {
-                name: "分鏡 20 - 提醒十 (人生)",
+                name: "分鏡 20 - 短句五 (TWO LIVES)",
                 duration: 3500,
-                text: '<strong>兩段人生</strong>'
+                text: '<strong class="english-quote">TWO LIVES</strong><br><span class="subtitle">兩段人生</span>'
             },
             {
-                name: "分鏡 21 - 提醒十一 (走向未來)",
+                name: "分鏡 21 - 短句六 (ONE PROMISE)",
                 duration: 3500,
-                text: '<strong>自此，走向同一個未來</strong>'
+                text: '<strong class="english-quote">ONE PROMISE</strong><br><span class="subtitle">彼此相許</span>'
             },
             {
-                name: "分鏡 22 - 短句三 (TWO LIVES)",
+                name: "分鏡 22 - 短句七 (ONE FOREVER)",
                 duration: 3500,
-                text: '<strong class="english-quote">TWO LIVES</strong>'
-            },
-            {
-                name: "分鏡 23 - 短句四 (ONE PROMISE)",
-                duration: 3500,
-                text: '<strong class="english-quote">ONE PROMISE</strong>'
-            },
-            {
-                name: "分鏡 24 - 短句五 (ONE FOREVER)",
-                duration: 3500,
-                text: '<strong class="english-quote">ONE FOREVER</strong>'
+                text: '<strong class="english-quote">ONE FOREVER</strong><br><span class="subtitle">共伴此生</span>'
             }
         ];
     }

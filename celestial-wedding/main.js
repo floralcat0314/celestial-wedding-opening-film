@@ -42,7 +42,7 @@ const messageElements = slides.map((slide, idx) => {
     const div = document.createElement("div");
     div.className = "message";
     if (slide.type === "custom") div.classList.add("custom-message");
-    if (idx >= 2 && idx <= 23) div.classList.add("alignment-adjusted", "alignment-42");
+    if (idx >= 2 && idx <= 21) div.classList.add("alignment-adjusted", "alignment-42");
     div.innerHTML = window.WeddingSlides.renderSlideContent(slide, idx, { animated: true });
     textContainer.appendChild(div);
     return div;
