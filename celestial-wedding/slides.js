@@ -209,7 +209,7 @@
             {
                 name: "分鏡 12 - 提醒二 (入座)",
                 duration: 3500,
-                text: '<strong>請優雅入席</strong><br><span class="subtitle">讓時間，為愛靜默停駐</span>',
+                text: '<strong>請優雅入席</strong><br><span class="subtitle">讓時間，為愛靜靜停駐</span>',
                 img: "../入座1.png"
             },
             {
@@ -221,7 +221,7 @@
             {
                 name: "分鏡 14 - 提醒四 (喧嘩)",
                 duration: 3500,
-                text: '<strong>勿大聲喧嘩干擾儀式</strong><br><span class="subtitle">將您的目光與專注，留給即將展開的篇章</span>',
+                text: '<strong>請將交談暫歇</strong><br><span class="subtitle">讓祝福，在靜默中抵達</span>',
                 img: "../喧嘩2.jpg"
             },
             {
