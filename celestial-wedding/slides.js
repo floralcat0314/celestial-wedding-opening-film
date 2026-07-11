@@ -193,12 +193,12 @@
             {
                 name: "分鏡 09 - 短句一 (Bites & Ding)",
                 duration: 4000,
-                text: '<strong class="english-quote">Bonded in Devotion</strong><br><span class="subtitle english-subtitle">Bites and Ding</span>'
+                text: '<strong class="english-quote quill-animation">Bonded in Devotion</strong><br><span class="subtitle english-subtitle">Bites and Ding</span>'
             },
             {
                 name: "分鏡 10 - 短句二 (Hellen & Henry)",
                 duration: 4000,
-                text: '<strong class="english-quote">Here and Henceforth</strong><br><span class="subtitle english-subtitle">Hellen and Henry</span>'
+                text: '<strong class="english-quote quill-animation">Here and Henceforth</strong><br><span class="subtitle english-subtitle">Hellen and Henry</span>'
             },
             {
                 name: "分鏡 11 - 提醒一 (開場)",
