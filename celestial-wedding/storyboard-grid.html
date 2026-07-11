@@ -2,8 +2,8 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <title>婚禮開場影片 - 16分鏡視覺對照表</title>
-    <link rel="stylesheet" href="style.css">
+    <title>婚禮開場影片 - 分鏡視覺對照表</title>
+    <link rel="stylesheet" href="style.css?v=workflow-tools">
     <style>
         body {
             background-color: #111;
@@ -50,6 +50,12 @@
             color: #aaa;
             display: flex;
             justify-content: space-between;
+            gap: 10px;
+        }
+        .card-header a {
+            color: #dfc394;
+            text-decoration: none;
+            white-space: nowrap;
         }
         .preview-viewport {
             position: relative;
@@ -58,7 +64,6 @@
             background-color: #1a1a1a;
             overflow: hidden;
         }
-        /* The scale magic */
         .actual-slide {
             position: absolute;
             width: 100vw;
@@ -66,7 +71,6 @@
             transform-origin: top left;
             pointer-events: none;
         }
-        /* Override styles to show everything statically */
         .actual-slide .tw-char,
         .actual-slide .intro-tw-char,
         .actual-slide .intro-date,
@@ -78,7 +82,6 @@
             transform: none !important;
             animation: none !important;
         }
-        /* Show earth halo at the end of its sweep so we see the full line */
         .actual-slide .planet.earth {
             transform: translateY(-50%) translateX(75.9vw) scale(1) !important;
             opacity: 1 !important;
@@ -93,175 +96,50 @@
             transform: translateY(-50%) scaleX(1) !important;
             animation: none !important;
         }
-        /* Ensure text overlays show properly */
         .actual-slide .message {
             opacity: 1 !important;
             transform: translate(-50%, -50%) !important;
             animation: none !important;
         }
+        @media (max-width: 1200px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 720px) {
+            body {
+                padding: 24px 14px;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
     <h1>Hellen & Henry</h1>
-    <div class="subtitle-header">婚禮開場提醒影片 - 16分鏡視覺對照表 (本地即時渲染版)</div>
+    <div class="subtitle-header">婚禮開場提醒影片 - 分鏡視覺對照表（共用分鏡資料）</div>
     <div class="grid-container" id="grid"></div>
 
+    <script src="slides.js?v=workflow-tools"></script>
     <script>
-        // We replicate the exact layout generation
-        const slidesData = [
-            {
-                name: "分鏡 01 - 開場首頁 (Logo Monogram)",
-                time: "4.0秒",
-                html: `
-                    <div class="pre-intro-layout">
-                        <div class="side-text left-side">Bonded in Devotion</div>
-                        <div class="center-monogram">
-                            <img src="../LOGO.jpg" alt="BD Logo" style="width: 18vw; height: auto; filter: invert(1); mix-blend-mode: screen; opacity: 0.9;">
-                        </div>
-                        <div class="side-text right-side">Here and Henceforth</div>
-                    </div>
-                `
-            },
-            {
-                name: "分鏡 02 - 主標題 (Cascading Intro)",
-                time: "5.5秒",
-                html: `
-                    <div class="intro-layout">
-                        <div class="intro-date">2026.09.05</div>
-                        <div class="intro-center-block">
-                            <span class="name-left">Chen Chia Min</span>
-                            <div class="intro-title">
-                                <div class="intro-line-large">BONDED</div>
-                                <div class="intro-line-small">IN</div>
-                                <div class="intro-line-large">DEVOTION</div>
-                            </div>
-                            <span class="name-right">Lui Yeng Heng</span>
-                        </div>
-                        <div class="intro-footer">WITH LOVE</div>
-                    </div>
-                `
-            },
-            {
-                name: "分鏡 03 - 軌跡一 (MORE THAN...)",
-                time: "4.0秒",
-                html: getDistanceHTML("MORE THAN HALF A LIFETIME", 32, 7.0, true, true)
-            },
-            {
-                name: "分鏡 04 - 軌跡二 (18 years)",
-                time: "4.0秒",
-                html: getDistanceHTML("18 years", 18, 5.6)
-            },
-            {
-                name: "分鏡 05 - 軌跡三 (74 seasons)",
-                time: "4.0秒",
-                html: getDistanceHTML("74 seasons", 74, 4.48)
-            },
-            {
-                name: "分鏡 06 - 軌跡四 (223 months)",
-                time: "4.0秒",
-                html: getDistanceHTML("223 months", 223, 3.98)
-            },
-            {
-                name: "分鏡 07 - 軌跡五 (957 weeks)",
-                time: "4.0秒",
-                html: getDistanceHTML("957 weeks", 957, 3.58)
-            },
-            {
-                name: "分鏡 08 - 軌跡六 (6,704 days)",
-                time: "4.0秒",
-                html: getDistanceHTML("6,704 days", 365, 2.87)
-            },
-            {
-                name: "分鏡 09 - 短句一 (Bites & Ding)",
-                time: "4.0秒",
-                html: `<div class="message active"><div class="text-content"><strong class="english-quote">Bonded in Devotion</strong><br><span class="subtitle english-subtitle">Bites and Ding</span></div></div>`
-            },
-            {
-                name: "分鏡 10 - 短句二 (Hellen & Henry)",
-                time: "4.0秒",
-                html: `<div class="message active"><div class="text-content"><strong class="english-quote">Here and Henceforth</strong><br><span class="subtitle english-subtitle">Hellen and Henry</span></div></div>`
-            },
-            {
-                name: "分鏡 11 - 提醒一 (開場)",
-                time: "3.5秒",
-                html: `<div class="message active"><img src="../婚禮2.jpg" class="message-icon icon-婚禮2" /><div class="text-content"><strong>婚禮即將開始</strong><br><span class="subtitle">歡迎各位的蒞臨</span></div></div>`
-            },
-            {
-                name: "分鏡 12 - 提醒二 (入座)",
-                time: "3.5秒",
-                html: `<div class="message active"><img src="../入座1.png" class="message-icon icon-入座1" /><div class="text-content"><strong>請各位賓客優雅入座</strong><br><span class="subtitle">儀式進行期間，請盡量避免走動</span></div></div>`
-            },
-            {
-                name: "分鏡 13 - 提醒三 (靜音)",
-                time: "3.5秒",
-                html: `<div class="message active"><img src="../靜音2.jpg" class="message-icon icon-靜音2" /><div class="text-content"><strong>將手機調整至靜音</strong><br><span class="subtitle">避免鈴聲干擾儀式進行</span></div></div>`
-            },
-            {
-                name: "分鏡 14 - 提醒四 (喧嘩)",
-                time: "3.5秒",
-                html: `<div class="message active"><img src="../喧嘩2.jpg" class="message-icon icon-喧嘩2" /><div class="text-content"><strong>勿大聲喧嘩干擾儀式</strong><br><span class="subtitle">將您的目光與專注，留給即將展開的篇章</span></div></div>`
-            },
-            {
-                name: "分鏡 15 - 提醒五 (拍攝)",
-                time: "3.5秒",
-                html: `<div class="message active"><img src="../攝影錄影1.jpg" class="message-icon icon-攝影錄影1" /><div class="text-content"><strong>歡迎拍照錄影</strong><br><span class="subtitle">注意動線與安全，勿擋住攝影及錄影團隊</span></div></div>`
-            },
-            {
-                name: "分鏡 16 - 提醒六 (佳餚)",
-                time: "3.5秒",
-                html: `<div class="message active"><img src="../佳餚1.jpg" class="message-icon icon-佳餚1" /><div class="text-content"><strong>請盡情品嚐美味佳餚</strong><br><span class="subtitle">享受我們用心為您安排的饗宴</span></div></div>`
-            },
-            {
-                name: "分鏡 17 - 提醒七 (喝酒)",
-                time: "3.5秒",
-                html: `<div class="message active"><img src="../喝酒1.jpg" class="message-icon icon-喝酒1" /><div class="text-content"><strong>喝酒不開車 開車不喝酒</strong><br><span class="subtitle">開心出門，平安回家</span></div></div>`
-            },
-            {
-                name: "分鏡 18 - 提醒八 (啟航)",
-                time: "3.5秒",
-                html: `<div class="message active"><div class="text-content"><strong>接下來</strong><br><span class="subtitle">讓我們屏息以待</span></div></div>`
-            }
-        ];
+        const slidesData = window.WeddingSlides.buildSlides({ animated: false });
+        const grid = document.getElementById("grid");
 
-        function getDistanceHTML(title, dotsCount, earthSize, isAdjusted = true, is42 = true) {
-            let dotSize = 0.5;
-            if (dotsCount > 100) dotSize = 0.15;
-            else if (dotsCount > 50) dotSize = 0.3;
-            let leftPos = 3.5 - earthSize / 2;
-            let adjClass = (isAdjusted ? 'alignment-adjusted' : '') + (is42 ? ' alignment-42' : '');
-            return `
-                <div class="distance-layout ${adjClass}" style="opacity:1;">
-                    <strong class="english-quote" style="opacity:1;">${title}</strong><br><span class="subtitle">&nbsp;</span>
-                    <div class="distance-graphic" style="opacity:1;">
-                        <div class="planet earth" style="width: ${earthSize}vw; height: ${earthSize}vw; left: ${leftPos}vw; opacity:1;"></div>
-                        <div class="dots-container" style="opacity:1;">
-                            ${Array(dotsCount).fill(0).map((_, i) => {
-                                let leftPercent = (i / Math.max(1, dotsCount - 1)) * 100;
-                                return `<div class="earth-dot" style="left: ${leftPercent.toFixed(3)}%; width: ${dotSize}vw; height: ${dotSize}vw; opacity: 1;"></div>`;
-                            }).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        const grid = document.getElementById('grid');
-        
-        // Render the grid
         slidesData.forEach((slide, idx) => {
-            const card = document.createElement('div');
-            card.className = 'storyboard-card';
-            let extraClass = (idx >= 3 && idx <= 16) ? 'alignment-adjusted' : '';
-            if (idx >= 3 && idx <= 16) extraClass += ' alignment-42';
+            const card = document.createElement("div");
+            card.className = "storyboard-card";
+            const extraClass = idx >= 2 && idx <= 23 ? "alignment-adjusted alignment-42" : "";
+            const previewUrl = `index.html?slide=${idx + 1}`;
             card.innerHTML = `
                 <div class="card-header">
                     <span>${slide.name}</span>
-                    <span>${slide.time}</span>
+                    <span>${(slide.duration / 1000).toFixed(1)}秒 · <a href="${previewUrl}">預覽</a></span>
                 </div>
                 <div class="preview-viewport">
-                    <div class="actual-slide" id="slide-viewport">
-                        <div class="message active custom-message ${extraClass}" style="width:100%; height:100%; top:50%; left:50%; transform:translate(-50%, -50%) !important;">
-                            ${slide.html}
+                    <div class="actual-slide">
+                        <div class="message active ${slide.type === "custom" ? "custom-message" : ""} ${extraClass}" style="width:100%; height:100%; top:50%; left:50%; transform:translate(-50%, -50%) !important;">
+                            ${window.WeddingSlides.renderSlideContent(slide, idx, { animated: false })}
                         </div>
                     </div>
                 </div>
@@ -269,23 +147,16 @@
             grid.appendChild(card);
         });
 
-        // Handle responsive scaling of the inner 100vw/100vh slides inside their preview cards
         function adjustScaling() {
-            const cards = document.querySelectorAll('.storyboard-card');
-            cards.forEach(card => {
-                const viewport = card.querySelector('.preview-viewport');
-                const slide = card.querySelector('.actual-slide');
-                const w = viewport.clientWidth;
-                const h = viewport.clientHeight;
-                
-                // Calculate scale factor relative to standard 100vw/100vh
-                const scaleFactor = w / window.innerWidth;
-                slide.style.transform = `scale(${scaleFactor})`;
+            document.querySelectorAll(".storyboard-card").forEach((card) => {
+                const viewport = card.querySelector(".preview-viewport");
+                const slide = card.querySelector(".actual-slide");
+                slide.style.transform = `scale(${viewport.clientWidth / window.innerWidth})`;
             });
         }
 
-        window.addEventListener('load', adjustScaling);
-        window.addEventListener('resize', adjustScaling);
+        window.addEventListener("load", adjustScaling);
+        window.addEventListener("resize", adjustScaling);
     </script>
 </body>
 </html>
