@@ -250,7 +250,7 @@
             {
                 name: "分鏡 19 - 提醒九 (見證)",
                 duration: 3500,
-                text: '<strong>讓我們共同見證</strong>'
+                text: '<strong>共同見證</strong>'
             },
             {
                 name: "分鏡 20 - 提醒十 (人生)",
