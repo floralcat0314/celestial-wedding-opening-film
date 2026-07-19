@@ -125,7 +125,7 @@
                     <div class="pre-intro-layout">
                         <div class="side-text left-side">${wrap("Bonded in Devotion")}</div>
                         <div class="center-monogram">
-                            <img src="../LOGO.jpg" alt="BD Logo">
+                            <img src="../參考素材/去背/LOGO.png" alt="BD Logo">
                         </div>
                         <div class="side-text right-side">${wrap("Here and Henceforth")}</div>
                     </div>
@@ -204,43 +204,43 @@
                 name: "分鏡 11 - 提醒一 (開場)",
                 duration: 3500,
                 text: '<strong>婚禮即將開始</strong><br><span class="subtitle">歡迎各位的蒞臨</span>',
-                img: "../婚禮2.jpg"
+                img: "../參考素材/去背/婚禮2.png"
             },
             {
                 name: "分鏡 12 - 提醒二 (入座)",
                 duration: 3500,
                 text: '<strong>請優雅入席</strong><br><span class="subtitle">讓時間，為愛靜靜停駐</span>',
-                img: "../入座1.png"
+                img: "../參考素材/去背/入座1.png"
             },
             {
                 name: "分鏡 13 - 提醒三 (靜音)",
                 duration: 3500,
                 text: '<strong>請將手機調至靜音</strong><br><span class="subtitle">讓每一句誓言，被完整聽見</span>',
-                img: "../靜音2.jpg"
+                img: "../參考素材/去背/靜音2.png"
             },
             {
                 name: "分鏡 14 - 提醒四 (喧嘩)",
                 duration: 3500,
                 text: '<strong>請將交談暫歇</strong><br><span class="subtitle">讓祝福，在靜默中抵達</span>',
-                img: "../喧嘩2.jpg"
+                img: "../參考素材/去背/喧嘩2.png"
             },
             {
                 name: "分鏡 15 - 提醒五 (拍攝)",
                 duration: 3500,
                 text: '<strong>歡迎留下此刻的影像</strong><br><span class="subtitle">也請將目光，留給眼前正在發生的一切</span>',
-                img: "../攝影錄影1.jpg"
+                img: "../參考素材/去背/攝影錄影1.png"
             },
             {
                 name: "分鏡 16 - 提醒六 (佳餚)",
                 duration: 3500,
                 text: '<strong>請盡情品嚐美味佳餚</strong><br><span class="subtitle">享受我們用心為您安排的饗宴</span>',
-                img: "../佳餚1.jpg"
+                img: "../參考素材/去背/佳餚1.png"
             },
             {
                 name: "分鏡 17 - 提醒七 (喝酒)",
                 duration: 3500,
                 text: '<strong>若今日舉杯 請勿駕車</strong><br><span class="subtitle">願每一段歸途，皆有平安相伴</span>',
-                img: "../喝酒1.jpg"
+                img: "../參考素材/去背/喝酒1.png"
             },
             {
                 name: "分鏡 18 - 短句三 (AND NOW, THIS DAY)",
@@ -290,7 +290,7 @@
     }
 
     function imagePaths(slides) {
-        const paths = new Set(["../LOGO.jpg"]);
+        const paths = new Set(["../參考素材/去背/LOGO.png"]);
         slides.forEach((slide) => {
             if (slide.img) paths.add(slide.img);
         });
